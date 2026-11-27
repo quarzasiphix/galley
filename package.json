@@ -1,0 +1,25 @@
+{
+  "name": "galley",
+  "version": "0.1.0",
+  "description": "Open, AI-native source format and reference toolchain for graphical documents (reference implementation).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.29.0",
+  "engines": { "node": ">=24.0.0" },
+  "bin": { "galley": "./bin/galley.mjs" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "galley": "node bin/galley.mjs",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "pnpm -s typecheck && pnpm -s test"
+  },
+  "dependencies": {
+    "fontkit": "2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "5.9.3"
+  }
+}
