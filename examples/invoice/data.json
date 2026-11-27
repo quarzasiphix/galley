@@ -1,0 +1,365 @@
+{
+  "invoice": {
+    "number": "INV/2026/11/0042",
+    "issueDate": "2026-11-27",
+    "saleDate": "2026-11-27",
+    "dueDate": "2026-12-11",
+    "currency": "EUR",
+    "paymentMethod": "transfer"
+  },
+  "seller": {
+    "name": "Example Print Studio Ltd.",
+    "address": "1 Sample Street\n00-001 Exampletown",
+    "taxId": "PL0000000000",
+    "iban": "PL00 0000 0000 0000 0000 0000 0000"
+  },
+  "buyer": {
+    "name": "Sample Client GmbH",
+    "address": "Beispielweg 2\n10000 Musterstadt",
+    "taxId": "DE000000000"
+  },
+  "items": [
+    {
+      "description": "Consulting — architecture review",
+      "qty": 1,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 120
+    },
+    {
+      "description": "Typesetting, per page",
+      "qty": 8,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 36
+    },
+    {
+      "description": "Proofreading, per 1000 words",
+      "qty": 4,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 72
+    },
+    {
+      "description": "Print-ready PDF preparation",
+      "qty": 11,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 935
+    },
+    {
+      "description": "Stock photo licence (single use)",
+      "qty": 7,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 90.93
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte",
+      "qty": 3,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 119.7
+    },
+    {
+      "description": "Delivery within the city",
+      "qty": 10,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 150
+    },
+    {
+      "description": "Consulting — architecture review — batch 2",
+      "qty": 6,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 720
+    },
+    {
+      "description": "Typesetting, per page — batch 2",
+      "qty": 2,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 9
+    },
+    {
+      "description": "Proofreading, per 1000 words — batch 2",
+      "qty": 9,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 162
+    },
+    {
+      "description": "Print-ready PDF preparation — batch 2",
+      "qty": 5,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 425
+    },
+    {
+      "description": "Stock photo licence (single use) — batch 2",
+      "qty": 1,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 12.99
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte — batch 2",
+      "qty": 8,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 319.2
+    },
+    {
+      "description": "Delivery within the city — batch 2",
+      "qty": 4,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 60
+    },
+    {
+      "description": "Consulting — architecture review — batch 3",
+      "qty": 11,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 1320
+    },
+    {
+      "description": "Typesetting, per page — batch 3",
+      "qty": 7,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 31.5
+    },
+    {
+      "description": "Proofreading, per 1000 words — batch 3",
+      "qty": 3,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 54
+    },
+    {
+      "description": "Print-ready PDF preparation — batch 3",
+      "qty": 10,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 850
+    },
+    {
+      "description": "Stock photo licence (single use) — batch 3",
+      "qty": 6,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 77.94
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte — batch 3",
+      "qty": 2,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 79.8
+    },
+    {
+      "description": "Delivery within the city — batch 3",
+      "qty": 9,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 135
+    },
+    {
+      "description": "Consulting — architecture review — batch 4",
+      "qty": 5,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 600
+    },
+    {
+      "description": "Typesetting, per page — batch 4",
+      "qty": 1,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 4.5
+    },
+    {
+      "description": "Proofreading, per 1000 words — batch 4",
+      "qty": 8,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 144
+    },
+    {
+      "description": "Print-ready PDF preparation — batch 4",
+      "qty": 4,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 340
+    },
+    {
+      "description": "Stock photo licence (single use) — batch 4",
+      "qty": 11,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 142.89
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte — batch 4",
+      "qty": 7,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 279.3
+    },
+    {
+      "description": "Delivery within the city — batch 4",
+      "qty": 3,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 45
+    },
+    {
+      "description": "Consulting — architecture review — batch 5",
+      "qty": 10,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 1200
+    },
+    {
+      "description": "Typesetting, per page — batch 5",
+      "qty": 6,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 27
+    },
+    {
+      "description": "Proofreading, per 1000 words — batch 5",
+      "qty": 2,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 36
+    },
+    {
+      "description": "Print-ready PDF preparation — batch 5",
+      "qty": 9,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 765
+    },
+    {
+      "description": "Stock photo licence (single use) — batch 5",
+      "qty": 5,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 64.95
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte — batch 5",
+      "qty": 1,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 39.9
+    },
+    {
+      "description": "Delivery within the city — batch 5",
+      "qty": 8,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 120
+    },
+    {
+      "description": "Consulting — architecture review — batch 6",
+      "qty": 4,
+      "unit": "h",
+      "unitPrice": 120,
+      "vatRate": 23,
+      "net": 480
+    },
+    {
+      "description": "Typesetting, per page — batch 6",
+      "qty": 11,
+      "unit": "page",
+      "unitPrice": 4.5,
+      "vatRate": 23,
+      "net": 49.5
+    },
+    {
+      "description": "Proofreading, per 1000 words — batch 6",
+      "qty": 7,
+      "unit": "unit",
+      "unitPrice": 18,
+      "vatRate": 23,
+      "net": 126
+    },
+    {
+      "description": "Print-ready PDF preparation — batch 6",
+      "qty": 3,
+      "unit": "job",
+      "unitPrice": 85,
+      "vatRate": 23,
+      "net": 255
+    },
+    {
+      "description": "Stock photo licence (single use) — batch 6",
+      "qty": 10,
+      "unit": "pcs",
+      "unitPrice": 12.99,
+      "vatRate": 23,
+      "net": 129.9
+    },
+    {
+      "description": "Offset printing, A5, 250 g/m² matte — batch 6",
+      "qty": 6,
+      "unit": "100 pcs",
+      "unitPrice": 39.9,
+      "vatRate": 8,
+      "net": 239.4
+    },
+    {
+      "description": "Delivery within the city — batch 6",
+      "qty": 2,
+      "unit": "job",
+      "unitPrice": 15,
+      "vatRate": 23,
+      "net": 30
+    }
+  ],
+  "totals": {
+    "net": 10898.4,
+    "vat": 2345.05,
+    "gross": 13243.45
+  },
+  "notes": "Thank you for your business. Please quote the invoice number with your payment. Goods remain our property until paid in full. This invoice was generated from a Galley template; the totals above were computed by the issuing application, not by the template, so the template never becomes the source of financial truth."
+}

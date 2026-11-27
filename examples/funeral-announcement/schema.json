@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "deceased",
+    "ceremony",
+    "family",
+    "symbol"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "deceased": {
+      "type": "object",
+      "required": [
+        "fullName",
+        "gender",
+        "deathDate",
+        "age"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "title": "Prefix",
+          "description": "Honorific before the name, e.g. \"ś.p.\"",
+          "maxLength": 20,
+          "default": "ś.p."
+        },
+        "fullName": {
+          "type": "string",
+          "title": "Full name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "female",
+            "male"
+          ],
+          "title": "Grammatical gender",
+          "description": "Drives verb agreement (zmarła / zmarł)."
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 130,
+          "title": "Age in years"
+        },
+        "deathDate": {
+          "type": "string",
+          "format": "date",
+          "title": "Date of death",
+          "x-galley": {
+            "kind": "date"
+          }
+        },
+        "photo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Photo asset id",
+          "description": "Id of an image asset in manifest.assets; null hides the photo.",
+          "x-galley": {
+            "kind": "image"
+          }
+        }
+      }
+    },
+    "ceremony": {
+      "type": "object",
+      "required": [
+        "type",
+        "date",
+        "time",
+        "place"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "religious",
+            "secular"
+          ],
+          "title": "Ceremony type"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "x-galley": {
+            "kind": "date"
+          }
+        },
+        "time": {
+          "type": "string",
+          "format": "time"
+        },
+        "place": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Locative phrase completing \"w ...\" / \"in ...\""
+        },
+        "cemetery": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Accusative phrase completing \"na ...\""
+        }
+      }
+    },
+    "family": {
+      "type": "string",
+      "maxLength": 120,
+      "title": "Signature line"
+    },
+    "symbol": {
+      "type": "string",
+      "enum": [
+        "cross",
+        "candle",
+        "none"
+      ],
+      "title": "Symbol"
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "footer": {
+          "type": "string",
+          "maxLength": 160,
+          "title": "Funeral home footer"
+        }
+      }
+    }
+  }
+}

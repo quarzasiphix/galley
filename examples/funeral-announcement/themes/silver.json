@@ -1,0 +1,40 @@
+{
+  "color": {
+    "frame": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.55,
+          0.56,
+          0.58
+        ]
+      },
+      "$extensions": {
+        "org.galley.cmyk": [
+          0.05,
+          0.03,
+          0,
+          0.45
+        ]
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.45,
+          0.46,
+          0.48
+        ]
+      },
+      "$extensions": {
+        "org.galley.cmyk": [
+          0.05,
+          0.03,
+          0,
+          0.55
+        ]
+      }
+    }
+  }
+}

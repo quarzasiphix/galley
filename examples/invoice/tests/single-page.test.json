@@ -1,0 +1,24 @@
+{
+  "description": "A short invoice fits on one page",
+  "data": {
+    "items": [
+      {
+        "description": "Single service",
+        "qty": 1,
+        "unit": "job",
+        "unitPrice": 100,
+        "vatRate": 23,
+        "net": 100
+      }
+    ],
+    "totals": {
+      "net": 100,
+      "vat": 23,
+      "gross": 123
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}

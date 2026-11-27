@@ -1,0 +1,17 @@
+{
+  "description": "A very long name shrinks to fit its frame (max 2 lines) instead of overflowing",
+  "data": {
+    "deceased": {
+      "fullName": "Maria Konstancja Przykładowa-Wielowiejska z domu Nowakowska"
+    }
+  },
+  "expect": {
+    "maxErrors": 0,
+    "present": [
+      "text.shrunk"
+    ],
+    "absent": [
+      "text.overflow"
+    ]
+  }
+}

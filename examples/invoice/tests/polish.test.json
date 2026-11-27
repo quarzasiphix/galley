@@ -1,0 +1,11 @@
+{
+  "description": "Polish locale renders with Polish labels and number formats",
+  "locale": "pl",
+  "expect": {
+    "maxErrors": 0,
+    "absent": [
+      "locale.missing-string"
+    ]
+  },
+  "snapshot": true
+}

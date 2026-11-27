@@ -1,0 +1,11 @@
+{
+  "description": "Sample data validates cleanly and renders stably",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0,
+    "absent": [
+      "text.overflow"
+    ]
+  },
+  "snapshot": true
+}

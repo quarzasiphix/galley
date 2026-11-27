@@ -1,0 +1,1 @@
+{ "description": "42 lines paginate onto 2 A4 pages with a repeated table header and no errors", "expect": { "pages": 2, "maxErrors": 0, "maxWarnings": 0 }, "snapshot": true }

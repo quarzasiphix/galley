@@ -1,0 +1,22 @@
+{
+  "deceased": {
+    "title": "ś.p.",
+    "fullName": "Jan Przykładowy",
+    "gender": "male",
+    "age": 87,
+    "deathDate": "2026-11-20",
+    "photo": "portrait"
+  },
+  "ceremony": {
+    "type": "religious",
+    "date": "2026-11-27",
+    "time": "11:00",
+    "place": "kościele parafialnym pw. św. Jana Chrzciciela w Przykładowie",
+    "cemetery": "cmentarz parafialny w Przykładowie"
+  },
+  "family": "Pogrążona w smutku Rodzina",
+  "symbol": "cross",
+  "branding": {
+    "footer": "Zakład Pogrzebowy „Przykład” · ul. Przykładowa 1 · tel. 000 000 000"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "engine": {
+    "name": "galley-ref",
+    "version": "0.1.0"
+  },
+  "pages": [
+    {
+      "id": "sheet",
+      "items": 229,
+      "digest": "a553690d27c26784"
+    },
+    {
+      "id": "sheet~2",
+      "items": 168,
+      "digest": "d2c3dfa031ef5aaa"
+    }
+  ],
+  "digest": "e1523a6ca8e162b1"
+}

@@ -1,0 +1,85 @@
+{
+  "format": "galley",
+  "formatVersion": "0.1",
+  "id": "org.galley.examples.funeral-announcement",
+  "version": "0.1.0",
+  "kind": "template",
+  "title": "Klepsydra — {{ deceased.title }} {{ deceased.fullName }}",
+  "description": "Polish funeral announcement (klepsydra), A5 landscape, print-ready with 3 mm bleed. Fictional sample data.",
+  "profile": "funeral-announcement",
+  "lang": "pl",
+  "authors": [
+    {
+      "name": "Galley contributors"
+    }
+  ],
+  "license": "CC0-1.0",
+  "engine": {
+    "name": "galley-ref",
+    "version": "0.1.0"
+  },
+  "data": {
+    "schema": "schema.json",
+    "values": "data.json"
+  },
+  "tokens": "tokens.json",
+  "assets": {
+    "font-serif": {
+      "path": "fonts/NotoSerif-Regular.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88"
+    },
+    "font-serif-bold": {
+      "path": "fonts/NotoSerif-Bold.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce"
+    },
+    "font-serif-italic": {
+      "path": "fonts/NotoSerif-Italic.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "749e80e313ef711f9373c6cce17c72297ef05490b3dcda7967d1d5d90bf1183f"
+    },
+    "portrait": {
+      "path": "assets/portrait.png",
+      "type": "image/png",
+      "description": "Placeholder silhouette; replace per announcement.",
+      "license": {
+        "spdx": "CC0-1.0",
+        "source": "scripts/make-placeholder-portrait.ts"
+      },
+      "sha256": "1b27df7c59182e7ca01458c90d4e4583c2d7f97b0b7ca2ce0fde1a09a02b7d68"
+    }
+  },
+  "exports": {
+    "print": {
+      "format": "pdf",
+      "intent": "print",
+      "bleed": true,
+      "cropMarks": true,
+      "minImagePpi": 300
+    },
+    "screen": {
+      "format": "pdf",
+      "intent": "screen"
+    },
+    "preview": {
+      "format": "svg",
+      "intent": "screen"
+    }
+  }
+}

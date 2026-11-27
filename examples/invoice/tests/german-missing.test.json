@@ -1,0 +1,9 @@
+{
+  "description": "Rendering in a locale with no translations is an error, not silent English",
+  "locale": "de",
+  "expect": {
+    "present": [
+      "locale.missing"
+    ]
+  }
+}

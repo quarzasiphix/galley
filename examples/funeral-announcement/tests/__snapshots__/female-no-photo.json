@@ -1,0 +1,14 @@
+{
+  "engine": {
+    "name": "galley-ref",
+    "version": "0.1.0"
+  },
+  "pages": [
+    {
+      "id": "front",
+      "items": 11,
+      "digest": "16dda9eb18b723da"
+    }
+  ],
+  "digest": "74e7d459c4dd7808"
+}

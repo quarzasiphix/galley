@@ -1,0 +1,14 @@
+{
+  "description": "A signature too long for its one-line frame is reported as overflow, never silently clipped",
+  "data": {
+    "family": "Pogrążeni w głębokim smutku żona, dzieci, wnuki, prawnuki, rodzeństwo oraz cała rodzina i przyjaciele"
+  },
+  "expect": {
+    "present": [
+      "text.overflow"
+    ],
+    "absent": [
+      "data.invalid"
+    ]
+  }
+}

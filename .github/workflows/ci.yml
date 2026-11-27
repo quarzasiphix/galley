@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Pinned: the zlib bundled with Node is part of the byte-reproducibility contract.
+          node-version: 24.22.3
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install poppler (independent PDF checks)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pnpm -s typecheck
+      # Includes fixtures/pdf-hashes.json: proves byte-identical PDFs on other OS/arch with the pinned env.
+      - run: pnpm -s test
+      - run: node bin/galley.mjs test examples/funeral-announcement
+      - run: node bin/galley.mjs test examples/invoice
+      - name: Export sample PDFs
+        run: |
+          node bin/galley.mjs export examples/funeral-announcement --profile print --out out/klepsydra-print.pdf
+          node bin/galley.mjs export examples/invoice --profile pdf --out out/invoice-en.pdf
+          node bin/galley.mjs export examples/invoice --profile pdf-pl --out out/invoice-pl.pdf
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: sample-pdfs
+          path: out/*.pdf

@@ -1,0 +1,14 @@
+{
+  "$comment": "Golden SHA-256 of exported PDFs. Regenerate with: node scripts/update-fixtures.ts",
+  "environment": {
+    "engine": "galley-ref 0.1.0",
+    "fontkit": "2.0.4",
+    "zlib": "1.3.2",
+    "nodeMajor": "24"
+  },
+  "hashes": {
+    "funeral-announcement:print": "b3abf56542679cc4e721786a403d3ccb92586320f99145aaad9413e289aba6bc",
+    "invoice:pdf": "ebb147602a250e61f75a65e9b66bde8e1115bca249a7bdd53df7a913205061bc",
+    "invoice:pdf-pl": "3d19b785bffdbf66785b2ceef67635f81d9305fa2d1d390c51320afefd8e58bd"
+  }
+}

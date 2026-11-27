@@ -1,0 +1,37 @@
+{
+  "invoice": {
+    "title": "Invoice",
+    "issued": "Issue date",
+    "sale": "Date of sale",
+    "due": "Payment due",
+    "method": "Payment method"
+  },
+  "party": {
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "taxId": "Tax ID",
+    "iban": "Bank account"
+  },
+  "table": {
+    "no": "#",
+    "description": "Description",
+    "qty": "Qty",
+    "unit": "Unit",
+    "price": "Unit price",
+    "vat": "VAT",
+    "net": "Net"
+  },
+  "totals": {
+    "net": "Total net",
+    "vat": "VAT",
+    "gross": "Total due",
+    "items": "Line items"
+  },
+  "payment": {
+    "transfer": "Bank transfer",
+    "cash": "Cash",
+    "card": "Card"
+  },
+  "notes": "Notes",
+  "pageLabel": "Page"
+}

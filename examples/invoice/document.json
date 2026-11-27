@@ -1,0 +1,416 @@
+{
+  "units": "mm",
+  "fonts": {
+    "Noto Sans": [
+      {
+        "asset": "font-sans",
+        "weight": 400
+      },
+      {
+        "asset": "font-sans-bold",
+        "weight": 700
+      }
+    ]
+  },
+  "styles": {
+    "body": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "9pt",
+      "lineHeight": 1.35,
+      "color": "#1a1a1a"
+    },
+    "small": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "7.5pt",
+      "lineHeight": 1.3,
+      "color": "#555555"
+    },
+    "label": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "7.5pt",
+      "fontWeight": 700,
+      "lineHeight": 1.3,
+      "color": "#555555",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.3pt"
+    },
+    "title": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "20pt",
+      "fontWeight": 700,
+      "color": "#1a1a1a"
+    },
+    "th": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "7.5pt",
+      "fontWeight": 700,
+      "lineHeight": 1.25,
+      "color": "#ffffff"
+    },
+    "td": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "8.5pt",
+      "lineHeight": 1.3,
+      "color": "#1a1a1a"
+    },
+    "total": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "11pt",
+      "fontWeight": 700,
+      "color": "#1a1a1a",
+      "align": "right"
+    },
+    "totalLabel": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "9pt",
+      "color": "#1a1a1a",
+      "align": "right"
+    }
+  },
+  "pages": [
+    {
+      "id": "sheet",
+      "name": "Invoice pages",
+      "size": {
+        "preset": "A4"
+      },
+      "safeArea": 12,
+      "children": [
+        {
+          "id": "running-head",
+          "type": "text",
+          "role": "header",
+          "lock": true,
+          "x": 20,
+          "y": 12,
+          "width": 170,
+          "height": 5,
+          "style": "small",
+          "visible": "{{ !$page.isFirst }}",
+          "content": "{{ seller.name }} · {{ $t.invoice.title }} {{ invoice.number }}"
+        },
+        {
+          "id": "head-rule",
+          "type": "line",
+          "role": "decoration",
+          "lock": true,
+          "x1": 20,
+          "y1": 18,
+          "x2": 190,
+          "y2": 18,
+          "stroke": {
+            "color": "#1a1a1a",
+            "width": "0.5pt"
+          },
+          "visible": "{{ !$page.isFirst }}"
+        },
+        {
+          "id": "folio",
+          "type": "text",
+          "role": "page-number",
+          "lock": true,
+          "x": 20,
+          "y": 280,
+          "width": 170,
+          "height": 4.5,
+          "style": "small",
+          "styleOverride": {
+            "align": "right"
+          },
+          "content": "{{ $t.pageLabel }} {{ $page.number }} / {{ $page.count }}"
+        }
+      ],
+      "flow": {
+        "area": {
+          "x": 20,
+          "y": 22,
+          "width": 170,
+          "height": 255
+        },
+        "content": [
+          {
+            "id": "header",
+            "type": "box",
+            "height": 62,
+            "lock": [
+              "delete"
+            ],
+            "children": [
+              {
+                "id": "title",
+                "type": "text",
+                "role": "title",
+                "x": 0,
+                "y": 0,
+                "width": 100,
+                "height": 10,
+                "style": "title",
+                "content": "{{ $t.invoice.title }}"
+              },
+              {
+                "id": "number",
+                "type": "text",
+                "role": "invoice-number",
+                "x": 0,
+                "y": 10,
+                "width": 100,
+                "height": 6,
+                "style": "body",
+                "styleOverride": {
+                  "fontWeight": 700
+                },
+                "content": "{{ invoice.number }}"
+              },
+              {
+                "id": "dates",
+                "type": "text",
+                "role": "meta",
+                "x": 105,
+                "y": 0,
+                "width": 65,
+                "height": 20,
+                "style": "body",
+                "styleOverride": {
+                  "align": "right"
+                },
+                "content": "{{ $t.invoice.issued }}: {{ invoice.issueDate | date:\"d MMMM yyyy\" }}\n{{ invoice.saleDate ? $t.invoice.sale + \": \" : \"\" }}{{ invoice.saleDate | date:\"d MMMM yyyy\" }}\n{{ $t.invoice.due }}: {{ invoice.dueDate | date:\"d MMMM yyyy\" }}"
+              },
+              {
+                "id": "seller-label",
+                "type": "text",
+                "x": 0,
+                "y": 26,
+                "width": 80,
+                "height": 5,
+                "style": "label",
+                "content": "{{ $t.party.seller }}"
+              },
+              {
+                "id": "seller",
+                "type": "text",
+                "role": "party",
+                "x": 0,
+                "y": 31,
+                "width": 80,
+                "height": 28,
+                "style": "body",
+                "content": "{{ seller.name }}\n{{ seller.address }}{{ seller.taxId ? \"\\n\" + $t.party.taxId + \": \" + seller.taxId : \"\" }}{{ seller.iban ? \"\\n\" + seller.iban : \"\" }}"
+              },
+              {
+                "id": "buyer-label",
+                "type": "text",
+                "x": 90,
+                "y": 26,
+                "width": 80,
+                "height": 5,
+                "style": "label",
+                "content": "{{ $t.party.buyer }}"
+              },
+              {
+                "id": "buyer",
+                "type": "text",
+                "role": "party",
+                "x": 90,
+                "y": 31,
+                "width": 80,
+                "height": 28,
+                "style": "body",
+                "content": "{{ buyer.name }}\n{{ buyer.address }}{{ buyer.taxId ? \"\\n\" + $t.party.taxId + \": \" + buyer.taxId : \"\" }}"
+              }
+            ]
+          },
+          {
+            "id": "lines",
+            "type": "table",
+            "rows": "{{ items }}",
+            "as": "row",
+            "repeatHeader": true,
+            "headerStyle": "th",
+            "cellStyle": "td",
+            "headerFill": "#1a1a1a",
+            "stripeFill": "#f2f2f2",
+            "cellPadding": "1.6mm",
+            "rule": {
+              "color": "#d0d0d0",
+              "width": "0.4pt"
+            },
+            "columns": [
+              {
+                "id": "no",
+                "header": "{{ $t.table.no }}",
+                "width": 9,
+                "align": "right",
+                "value": "{{ $number }}"
+              },
+              {
+                "id": "description",
+                "header": "{{ $t.table.description }}",
+                "width": "1fr",
+                "value": "{{ row.description }}"
+              },
+              {
+                "id": "qty",
+                "header": "{{ $t.table.qty }}",
+                "width": 13,
+                "align": "right",
+                "value": "{{ row.qty | number:0 }}"
+              },
+              {
+                "id": "unit",
+                "header": "{{ $t.table.unit }}",
+                "width": 16,
+                "value": "{{ row.unit }}"
+              },
+              {
+                "id": "price",
+                "header": "{{ $t.table.price }}",
+                "width": 26,
+                "align": "right",
+                "value": "{{ row.unitPrice | money:invoice.currency }}"
+              },
+              {
+                "id": "vat",
+                "header": "{{ $t.table.vat }}",
+                "width": 12,
+                "align": "right",
+                "value": "{{ row.vatRate }}%"
+              },
+              {
+                "id": "net",
+                "header": "{{ $t.table.net }}",
+                "width": 27,
+                "align": "right",
+                "value": "{{ row.net | money:invoice.currency }}"
+              }
+            ]
+          },
+          {
+            "id": "totals",
+            "type": "box",
+            "height": 34,
+            "spaceBefore": 4,
+            "lock": [
+              "delete"
+            ],
+            "children": [
+              {
+                "id": "count",
+                "type": "text",
+                "x": 0,
+                "y": 2,
+                "width": 80,
+                "height": 5,
+                "style": "small",
+                "content": "{{ $t.totals.items }}: {{ items | count }}"
+              },
+              {
+                "id": "net-label",
+                "type": "text",
+                "x": 80,
+                "y": 2,
+                "width": 55,
+                "height": 5,
+                "style": "totalLabel",
+                "content": "{{ $t.totals.net }}"
+              },
+              {
+                "id": "net",
+                "type": "text",
+                "x": 135,
+                "y": 2,
+                "width": 35,
+                "height": 5,
+                "style": "totalLabel",
+                "content": "{{ totals.net | money:invoice.currency }}"
+              },
+              {
+                "id": "vat-label",
+                "type": "text",
+                "x": 80,
+                "y": 8,
+                "width": 55,
+                "height": 5,
+                "style": "totalLabel",
+                "content": "{{ $t.totals.vat }}"
+              },
+              {
+                "id": "vat",
+                "type": "text",
+                "x": 135,
+                "y": 8,
+                "width": 35,
+                "height": 5,
+                "style": "totalLabel",
+                "content": "{{ totals.vat | money:invoice.currency }}"
+              },
+              {
+                "id": "gross-rule",
+                "type": "line",
+                "role": "decoration",
+                "x1": 95,
+                "y1": 15,
+                "x2": 170,
+                "y2": 15,
+                "stroke": {
+                  "color": "#1a1a1a",
+                  "width": "0.8pt"
+                }
+              },
+              {
+                "id": "gross-label",
+                "type": "text",
+                "x": 80,
+                "y": 17,
+                "width": 55,
+                "height": 7,
+                "style": "total",
+                "content": "{{ $t.totals.gross }}"
+              },
+              {
+                "id": "gross",
+                "type": "text",
+                "role": "amount-due",
+                "x": 125,
+                "y": 17,
+                "width": 45,
+                "height": 7,
+                "style": "total",
+                "content": "{{ totals.gross | money:invoice.currency }}"
+              },
+              {
+                "id": "method",
+                "type": "text",
+                "x": 80,
+                "y": 26,
+                "width": 90,
+                "height": 5,
+                "style": "small",
+                "styleOverride": {
+                  "align": "right"
+                },
+                "visible": "{{ invoice.paymentMethod }}",
+                "content": "{{ $t.invoice.method }}: {{ $t.payment[invoice.paymentMethod] }}"
+              }
+            ]
+          },
+          {
+            "id": "notes-label",
+            "type": "text",
+            "visible": "{{ notes }}",
+            "spaceBefore": 6,
+            "style": "label",
+            "content": "{{ $t.notes }}"
+          },
+          {
+            "id": "notes",
+            "type": "text",
+            "visible": "{{ notes }}",
+            "spaceBefore": 1,
+            "style": "small",
+            "content": "{{ notes }}"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "units": "mm",
+  "fonts": {
+    "Noto Serif": [
+      {
+        "asset": "font-serif",
+        "weight": 400,
+        "style": "normal"
+      },
+      {
+        "asset": "font-serif-bold",
+        "weight": 700,
+        "style": "normal"
+      },
+      {
+        "asset": "font-serif-italic",
+        "weight": 400,
+        "style": "italic"
+      }
+    ]
+  },
+  "styles": {
+    "body": {
+      "fontFamily": "Noto Serif",
+      "fontSize": "{size.body}",
+      "lineHeight": 1.35,
+      "color": "{color.ink}",
+      "align": "center"
+    },
+    "name": {
+      "fontFamily": "Noto Serif",
+      "fontWeight": 700,
+      "fontSize": "{size.name}",
+      "lineHeight": 1.15,
+      "color": "{color.ink}",
+      "align": "center",
+      "valign": "middle"
+    },
+    "prefix": {
+      "fontFamily": "Noto Serif",
+      "fontStyle": "italic",
+      "fontSize": "13pt",
+      "color": "{color.ink}",
+      "align": "center"
+    },
+    "signature": {
+      "fontFamily": "Noto Serif",
+      "fontStyle": "italic",
+      "fontSize": "12pt",
+      "color": "{color.ink}",
+      "align": "right"
+    },
+    "footer": {
+      "fontFamily": "Noto Serif",
+      "fontSize": "6.5pt",
+      "color": "{color.muted}",
+      "align": "center"
+    }
+  },
+  "components": {
+    "symbol-cross": {
+      "name": "Latin cross",
+      "width": 12,
+      "height": 18,
+      "children": [
+        {
+          "id": "shape",
+          "type": "path",
+          "role": "symbol",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 18,
+          "viewBox": [
+            0,
+            0,
+            20,
+            30
+          ],
+          "d": "M8 0h4v8h8v4h-8v18h-4V12H0V8h8z",
+          "fill": "{color.accent}",
+          "a11y": {
+            "alt": "krzyż"
+          }
+        }
+      ]
+    },
+    "symbol-candle": {
+      "name": "Candle",
+      "width": 12,
+      "height": 18,
+      "children": [
+        {
+          "id": "shape",
+          "type": "path",
+          "role": "symbol",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 18,
+          "viewBox": [
+            0,
+            0,
+            20,
+            30
+          ],
+          "d": "M6 13h8v17H6zM10 2c2 3 3.2 5 3.2 7a3.2 3.2 0 0 1-6.4 0c0-2 1.2-4 3.2-7z",
+          "fill": "{color.accent}",
+          "a11y": {
+            "alt": "znicz"
+          }
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "front",
+      "name": "Klepsydra",
+      "size": {
+        "preset": "A5",
+        "orientation": "landscape"
+      },
+      "bleed": 3,
+      "safeArea": 8,
+      "children": [
+        {
+          "id": "frame-outer",
+          "type": "rect",
+          "role": "decoration",
+          "lock": true,
+          "x": 5,
+          "y": 5,
+          "width": 200,
+          "height": 138,
+          "stroke": {
+            "color": "{color.frame}",
+            "width": "2.4pt"
+          }
+        },
+        {
+          "id": "frame-inner",
+          "type": "rect",
+          "role": "decoration",
+          "lock": true,
+          "x": 7,
+          "y": 7,
+          "width": 196,
+          "height": 134,
+          "stroke": {
+            "color": "{color.frame}",
+            "width": "0.6pt"
+          }
+        },
+        {
+          "id": "symbol-cross",
+          "type": "instance",
+          "component": "symbol-cross",
+          "visible": "{{ symbol == \"cross\" }}",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": 99,
+          "y": 11
+        },
+        {
+          "id": "symbol-candle",
+          "type": "instance",
+          "component": "symbol-candle",
+          "visible": "{{ symbol == \"candle\" }}",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": 99,
+          "y": 11
+        },
+        {
+          "id": "photo",
+          "type": "image",
+          "role": "photo",
+          "visible": "{{ deceased.photo }}",
+          "lock": [
+            "move",
+            "resize"
+          ],
+          "x": 16,
+          "y": 38,
+          "width": 38,
+          "height": 50,
+          "asset": "{{ deceased.photo }}",
+          "fit": "cover",
+          "shape": "ellipse",
+          "a11y": {
+            "alt": "Fotografia: {{ deceased.fullName }}"
+          }
+        },
+        {
+          "id": "photo-ring",
+          "type": "ellipse",
+          "role": "decoration",
+          "visible": "{{ deceased.photo }}",
+          "lock": true,
+          "x": 16,
+          "y": 38,
+          "width": 38,
+          "height": 50,
+          "stroke": {
+            "color": "{color.frame}",
+            "width": "0.8pt"
+          }
+        },
+        {
+          "id": "intro",
+          "type": "text",
+          "role": "body",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": "{{ deceased.photo ? 62 : 22 }}",
+          "y": 33,
+          "width": "{{ deceased.photo ? 132 : 166 }}",
+          "height": 15,
+          "style": "body",
+          "content": "Z głębokim żalem i smutkiem zawiadamiamy, że dnia {{ deceased.deathDate | date:\"d MMMM yyyy\" }} r. {{ deceased.gender | select:\"female\",\"zmarła\",\"zmarł\" }}, przeżywszy {{ deceased.age }} {{ deceased.age | plural:\"rok\",\"lata\",\"lat\" }},"
+        },
+        {
+          "id": "prefix",
+          "type": "text",
+          "role": "honorific",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "visible": "{{ deceased.title }}",
+          "x": "{{ deceased.photo ? 62 : 22 }}",
+          "y": 50,
+          "width": "{{ deceased.photo ? 132 : 166 }}",
+          "height": 7,
+          "style": "prefix",
+          "content": "{{ deceased.title }}"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "role": "title",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": "{{ deceased.photo ? 62 : 22 }}",
+          "y": 57,
+          "width": "{{ deceased.photo ? 132 : 166 }}",
+          "height": 15,
+          "style": "name",
+          "maxLines": 2,
+          "fit": {
+            "mode": "shrink",
+            "minFontSize": "16pt"
+          },
+          "content": "{{ deceased.fullName }}"
+        },
+        {
+          "id": "ceremony",
+          "type": "text",
+          "role": "body",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": "{{ deceased.photo ? 62 : 22 }}",
+          "y": 75,
+          "width": "{{ deceased.photo ? 132 : 166 }}",
+          "height": 26,
+          "style": "body",
+          "fit": {
+            "mode": "shrink",
+            "minFontSize": "8.5pt"
+          },
+          "content": "{{ ceremony.type == \"religious\" ? \"Msza święta żałobna zostanie odprawiona\" : \"Uroczystość pożegnalna odbędzie się\" }} dnia {{ ceremony.date | date:\"d MMMM yyyy\" }} r. o godz. {{ ceremony.time }} w {{ ceremony.place }}{{ ceremony.cemetery ? \", po czym nastąpi odprowadzenie na \" + ceremony.cemetery : \"\" }}."
+        },
+        {
+          "id": "family",
+          "type": "text",
+          "role": "signature",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "x": 62,
+          "y": 108,
+          "width": 132,
+          "height": 8,
+          "style": "signature",
+          "content": "{{ family }}"
+        },
+        {
+          "id": "footer",
+          "type": "text",
+          "role": "branding",
+          "lock": [
+            "move",
+            "resize",
+            "style"
+          ],
+          "visible": "{{ branding.footer }}",
+          "x": 22,
+          "y": 130,
+          "width": 166,
+          "height": 5,
+          "style": "footer",
+          "maxLines": 1,
+          "fit": {
+            "mode": "shrink",
+            "minFontSize": "5pt"
+          },
+          "content": "{{ branding.footer }}"
+        }
+      ]
+    }
+  ]
+}

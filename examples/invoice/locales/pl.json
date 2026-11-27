@@ -1,0 +1,37 @@
+{
+  "invoice": {
+    "title": "Faktura",
+    "issued": "Data wystawienia",
+    "sale": "Data sprzedaży",
+    "due": "Termin płatności",
+    "method": "Sposób płatności"
+  },
+  "party": {
+    "seller": "Sprzedawca",
+    "buyer": "Nabywca",
+    "taxId": "NIP",
+    "iban": "Rachunek bankowy"
+  },
+  "table": {
+    "no": "Lp.",
+    "description": "Nazwa towaru lub usługi",
+    "qty": "Ilość",
+    "unit": "J.m.",
+    "price": "Cena jedn. netto",
+    "vat": "VAT",
+    "net": "Wartość netto"
+  },
+  "totals": {
+    "net": "Razem netto",
+    "vat": "VAT",
+    "gross": "Do zapłaty",
+    "items": "Liczba pozycji"
+  },
+  "payment": {
+    "transfer": "Przelew",
+    "cash": "Gotówka",
+    "card": "Karta"
+  },
+  "notes": "Uwagi",
+  "pageLabel": "Strona"
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Feminine agreement, secular ceremony, no photo, candle",
+  "data": {
+    "deceased": {
+      "fullName": "Anna Przykładowa",
+      "gender": "female",
+      "age": 1,
+      "photo": null
+    },
+    "ceremony": {
+      "type": "secular",
+      "cemetery": null
+    },
+    "symbol": "candle"
+  },
+  "expect": {
+    "maxErrors": 0
+  },
+  "snapshot": true
+}
