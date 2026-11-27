@@ -31,17 +31,20 @@ test('PDF export is deterministic and structurally sound', () => {
 
 const fx = JSON.parse(readFileSync(join(ROOT, 'fixtures/pdf-hashes.json'), 'utf8'));
 const fontkitVersion = JSON.parse(readFileSync(join(ROOT, 'node_modules/fontkit/package.json'), 'utf8')).version;
-const sameEnv = fx.environment.zlib === process.versions.zlib && fx.environment.fontkit === fontkitVersion;
+const expected = fx.fontkit === fontkitVersion ? fx.byZlib[process.versions.zlib] : undefined;
+// CI sets GALLEY_REQUIRE_FIXTURE=1 so a missing entry fails instead of silently skipping.
+const skipHashes = !expected && !process.env.GALLEY_REQUIRE_FIXTURE && `no fixture for zlib ${process.versions.zlib} / fontkit ${fontkitVersion}`;
 
 // Byte-identical output is promised only under the pinned environment (RENDERING_STRATEGY.md).
-test('PDF matches the golden fixture hashes (reproducible build)', { skip: !sameEnv && `environment differs from fixture (zlib ${process.versions.zlib}, fontkit ${fontkitVersion})` }, () => {
+test('PDF matches the golden fixture hashes (reproducible build)', { skip: skipHashes }, () => {
+  assert.ok(expected, `no golden hashes for zlib ${process.versions.zlib} / fontkit ${fontkitVersion}; run node scripts/update-fixtures.ts`);
   const got = {
     'funeral-announcement:print': exportPdf(load(FUNERAL), { profile: 'print' }).bytes,
     'invoice:pdf': exportPdf(load(INVOICE), { profile: 'pdf' }).bytes,
     'invoice:pdf-pl': exportPdf(load(INVOICE), { profile: 'pdf-pl' }).bytes,
   };
   for (const [k, bytes] of Object.entries(got)) {
-    assert.equal(sha256(bytes), fx.hashes[k], `${k}: output changed. If intended, run: node scripts/update-fixtures.ts (env: ${JSON.stringify(fx.environment)})`);
+    assert.equal(sha256(bytes), expected[k], `${k}: output changed under zlib ${process.versions.zlib}. If intended, run: node scripts/update-fixtures.ts`);
   }
 });
 
@@ -66,7 +69,7 @@ test('independent check: poppler extracts the Polish text from our PDF', { skip:
   const dir = mkdtempSync(join(tmpdir(), 'galley-pdf-'));
   const f = join(dir, 'a.pdf');
   writeFileSync(f, exportPdf(load(FUNERAL), { profile: 'print' }).bytes);
-  const text = execFileSync('pdftotext', [f, '-']).toString('utf8');
+  const text = execFileSync('pdftotext', ['-enc', 'UTF-8', f, '-']).toString('utf8');
   assert.match(text, /Jan Przykładowy/);
   assert.match(text, /Z głębokim żalem/);
   const info = execFileSync('pdfinfo', ['-box', f]).toString();

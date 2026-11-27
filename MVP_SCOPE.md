@@ -10,7 +10,7 @@ The MVP must prove the whole concept end to end, on two very different documents
 | 4 | The document can be validated | 60+ stable diagnostic and error codes: structure, schema, bindings, overflow, glyphs, bleed, ppi, safe area, a11y, locales, export conformance | ✅ tested |
 | 5 | A visual preview can be generated | SVG per page with glyph outlines; poppler rasterises the PDFs in dev/CI | ✅ (PNG export itself: not yet) |
 | 6 | A vector-preserving PDF can be exported | Own PDF writer: subset CID fonts + ToUnicode, vector paths, images, TrimBox/BleedBox, crop marks | ✅ tested, incl. independent `pdftotext`/`pdfinfo` checks |
-| 7 | Reproducible on another machine with the same pinned environment | Deterministic writer; golden hashes in `fixtures/pdf-hashes.json` with recorded environment; CI workflow | ✅ locally, two processes give identical bytes. ⏳ cross-machine proof requires the CI run |
+| 7 | Reproducible on another machine with the same pinned environment | Deterministic writer; golden hashes in `fixtures/pdf-hashes.json` with recorded environment; CI workflow | ✅ CI: identical bytes on macOS ARM64 and Ubuntu x64 (official Node 24.22.3); Alpine (system zlib) has its own golden entry |
 | 8 | Meaningful change tracking in Git | Canonical JSON formatting, stable ids, `galley diff` semantic diff, `.gitattributes` textconv for `.galley` | ✅ tested |
 
 ## Reference documents
@@ -43,4 +43,4 @@ transforms/rotation, gradients, complex-script shaping, registry, REST API, coll
 
 - Unit/integration tests: run locally on Node 24 (ARM64, Alpine/musl): 49 tests, all passing.
 - Package tests: `galley test` on both examples, all passing.
-- CI: workflow added (`.github/workflows/ci.yml`), **not yet run** (no remote configured).
+- CI: GitHub Actions on Ubuntu, macOS and Windows (see the latest run).

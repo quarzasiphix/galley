@@ -100,6 +100,8 @@ display (not colour managed), and `data-node` attributes map elements back to mo
 ## Reproducibility contract
 
 Byte-identical PDFs are guaranteed only for the same: engine version, fontkit version, zlib
-version (Node major) and package bytes. `fixtures/pdf-hashes.json` records this environment,
-and CI fails when outputs change. `manifest.engine` pins the engine a document was approved with.
+build and package bytes. Verified in CI: macOS (ARM64) and Ubuntu (x64) with official Node
+24.22.3 produce identical bytes. Alpine's Node links system zlib, so its Flate streams (and hence
+the bytes) differ, although the uncompressed content is the same. `fixtures/pdf-hashes.json`
+therefore keys golden hashes by zlib build, and CI fails when outputs change or an entry is missing. `manifest.engine` pins the engine a document was approved with.
 Producing a portable "render environment lock" (container digest or WASM bundle hash) is on the roadmap.

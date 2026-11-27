@@ -24,6 +24,8 @@ jobs:
       - run: pnpm -s typecheck
       # Includes fixtures/pdf-hashes.json: proves byte-identical PDFs on other OS/arch with the pinned env.
       - run: pnpm -s test
+        env:
+          GALLEY_REQUIRE_FIXTURE: '1'
       - run: node bin/galley.mjs test examples/funeral-announcement
       - run: node bin/galley.mjs test examples/invoice
       - name: Export sample PDFs

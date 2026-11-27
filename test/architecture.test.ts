@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, dirname, resolve } from 'node:path';
+import { join, relative, dirname, resolve, sep } from 'node:path';
 import { ROOT } from './helpers.ts';
 
 const LAYER: Record<string, number> = {
@@ -27,7 +27,7 @@ function files(dir: string): string[] {
 }
 
 const moduleOf = (file: string) => {
-  const rel = relative(join(ROOT, 'src'), file);
+  const rel = relative(join(ROOT, 'src'), file).split(sep).join('/');
   return rel.includes('/') ? rel.split('/')[0] : rel.replace(/\.ts$/, '').replace('.d', '');
 };
 

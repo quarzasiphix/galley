@@ -16,10 +16,15 @@ const hashes = {
   'invoice:pdf': sha256(exportPdf(load('examples/invoice'), { profile: 'pdf' }).bytes),
   'invoice:pdf-pl': sha256(exportPdf(load('examples/invoice'), { profile: 'pdf-pl' }).bytes),
 };
-const out = {
-  $comment: 'Golden SHA-256 of exported PDFs. Regenerate with: node scripts/update-fixtures.ts',
-  environment: { engine: 'galley-ref 0.1.0', fontkit: fontkitVersion, zlib: process.versions.zlib, nodeMajor: process.versions.node.split('.')[0] },
-  hashes,
+const path = root + 'fixtures/pdf-hashes.json';
+let out: { byZlib: Record<string, unknown>; fontkit: string; [k: string]: unknown };
+try { out = JSON.parse(readFileSync(path, 'utf8')); } catch { out = { byZlib: {}, fontkit: fontkitVersion }; }
+if (out.fontkit !== fontkitVersion) out.byZlib = {}; // a new fontkit invalidates every entry
+out = {
+  $comment: 'Golden SHA-256 of exported PDFs, keyed by the zlib build (Flate output differs between zlib builds; layout and content do not). Regenerate the entry for the current environment with: node scripts/update-fixtures.ts',
+  engine: 'galley-ref 0.1.0',
+  fontkit: fontkitVersion,
+  byZlib: { ...out.byZlib, [process.versions.zlib]: hashes },
 };
-writeFileSync(root + 'fixtures/pdf-hashes.json', JSON.stringify(out, null, 2) + '\n');
-console.log(out);
+writeFileSync(path, JSON.stringify(out, null, 2) + '\n');
+console.log(process.versions.zlib, hashes);
