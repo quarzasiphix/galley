@@ -65,7 +65,7 @@ test('scene digest is stable and changes when content changes', () => {
   assert.notEqual(a.digest, c.digest);
 });
 
-test('independent check: poppler extracts the Polish text from our PDF', { skip: !has('pdftotext') && 'pdftotext not installed' }, () => {
+test('independent check: poppler extracts the Polish text from our PDF', { skip: !(has('pdftotext') && has('pdfinfo')) && 'poppler (pdftotext + pdfinfo) not installed' }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'galley-pdf-'));
   const f = join(dir, 'a.pdf');
   writeFileSync(f, exportPdf(load(FUNERAL), { profile: 'print' }).bytes);
