@@ -5,23 +5,31 @@ For agents editing **documents**, read AI_PROTOCOL.md §6 and use `galley inspec
 
 ## Orientation
 - Node ≥ 24, ESM, TypeScript run directly by Node (type stripping): no build step.
+  The portable SDK is built to dist/ with pnpm build; the checkout CLI and MCP run source directly.
   Write only erasable TS syntax (no `enum`, `namespace`, parameter properties). Use `.ts` extensions in relative imports and `import type` for types.
-- Public API: `src/index.ts`. CLI: `src/cli/main.ts`. MCP: `src/mcp/server.ts`.
+- Public portable API: `src/index.ts`. Node filesystem entry: `src/node.ts`. CLI: `src/cli/main.ts`. MCP: `src/mcp/server.ts`.
 - Layers (lower never imports higher, enforced by `test/architecture.test.ts`):
   `util,model` → `pkg,expr,image` → `schema,bind,text,scene` → `layout` → `render,validate` → `ops,diff` → `agent` → `index` → `mcp` → `cli`.
 - The spec is FORMAT_SPECIFICATION.md. `src/model/types.ts` mirrors it. Change both together.
 
 ## Commands
 ```
-pnpm install                 # runtime dep: fontkit only
-pnpm check                   # tsc --noEmit + node --test
+pnpm install                 # runtime deps: fontkit and pako
+pnpm check                   # typecheck + node --test
+pnpm build                   # portable and Node SDK entries
 node bin/galley.mjs test examples/funeral-announcement
 node bin/galley.mjs test examples/invoice
+node bin/galley.mjs test examples/invoice-elegant
+node bin/galley.mjs test examples/invoice-nekrolog
 node scripts/update-fixtures.ts   # only after an intended rendering change; explain why in the commit
 ```
 
+## Public documentation
+- Update README.md and the relevant guides in docs/ when changing public capabilities or workflows.
+- Keep format version, engine version, SDK availability and conformance claims distinct.
+
 ## Rules
-- Keep runtime dependencies at fontkit only unless an ADR in ARCHITECTURE.md justifies more.
+- Keep runtime dependencies limited to fontkit and pako unless an ADR in ARCHITECTURE.md justifies more. The portable core must not import Node APIs.
 - Determinism: no `Date.now()`, `Math.random()`, `Intl`, system fonts or locale-dependent APIs in
   layout/render paths. Output bytes are covered by `fixtures/pdf-hashes.json`.
 - Diagnostic codes, op names and filter names are public API. Add new ones freely. Renaming one is a breaking change.
