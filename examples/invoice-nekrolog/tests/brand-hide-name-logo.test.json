@@ -1,0 +1,14 @@
+{
+  "description": "Logo contains the name: the name is not printed twice",
+  "data": {
+    "brand": {
+      "logoAsset": "sample-logo",
+      "hideName": true
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

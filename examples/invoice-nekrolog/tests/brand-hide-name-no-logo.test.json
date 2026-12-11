@@ -1,0 +1,13 @@
+{
+  "description": "hideName without a logo (logo failed to load): the name stays visible",
+  "data": {
+    "brand": {
+      "hideName": true
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

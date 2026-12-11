@@ -1,0 +1,14 @@
+{
+  "description": "Very long name and tagline beside a logo: three name lines, tagline grows",
+  "data": {
+    "brand": {
+      "logoAsset": "sample-logo",
+      "tradingName": "Zakład Usług Pogrzebowych i Kwiaciarnia „Przykład” Testowa Spółka Komandytowa z siedzibą w Łodzi",
+      "tagline": "Całodobowa pomoc w organizacji pogrzebów, kremacji i transporcie zmarłych w kraju i za granicą — rodzinna firma od 1995 roku"
+    }
+  },
+  "expect": {
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

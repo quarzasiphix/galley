@@ -2,7 +2,7 @@
   "format": "galley",
   "formatVersion": "0.1",
   "id": "org.galley.templates.invoice.nekrolog",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "template",
   "title": "{{ document.title }} {{ document.number }}",
   "description": "Nekrolog Łódź: a funeral-home invoice in the visual identity of the Nekrolog klepsydra (gold rules, centred fleuron dividers, Cormorant Garamond display type, champagne section heads). Letterhead with logo, metadata strip, framed seller/buyer panels, subject, itemised table with descriptions (rows split across pages), VAT summary, framed totals, payment panel and KSeF block. All amounts arrive pre-computed and pre-formatted; the template prints them and never calculates. Fictional data.",
@@ -62,6 +62,15 @@
         "attribution": "The Cormorant Project Authors"
       },
       "sha256": "de1b7923fbc20ce742f6498d085ad0b64dc3625efbd8bdb2f01dc70e1e7a6edd"
+    },
+    "sample-logo": {
+      "path": "assets/sample-logo.png",
+      "type": "image/png",
+      "license": {
+        "spdx": "CC0-1.0"
+      },
+      "description": "Fictional sample logo for package tests",
+      "sha256": "084e48a17106789a2cf98b7e982ade919f5bcb15d6fb10ff56fe79c8e06131e4"
     }
   },
   "exports": {

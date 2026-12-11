@@ -1,0 +1,17 @@
+{
+  "description": "Long address, website, phone, footer text and platform footer",
+  "data": {
+    "brand": {
+      "website": "https://www.przyklad-uslugi-pogrzebowe.example/kontakt",
+      "phone": "+48 42 000 00 00, +48 600 000 000",
+      "address": "ul. Bardzo Długa Nazwa Ulicy Przykładowej 123/45 lok. 6, 90-001 Łódź-Śródmieście",
+      "footerText": "Czynne całodobowo, także w niedziele i święta — z szacunkiem i troską o każdą rodzinę, którą wspieramy w trudnych chwilach pożegnania bliskich osób.",
+      "platformFooter": "Faktura wygenerowana w ksiegai — ksiegai.pl"
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

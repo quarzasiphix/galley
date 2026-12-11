@@ -1,0 +1,14 @@
+{
+  "description": "Long company name beside a logo (narrow column)",
+  "data": {
+    "brand": {
+      "logoAsset": "sample-logo",
+      "tradingName": "„Nekrolog” Zakład Usług Pogrzebowych i Kwiaciarnia — Przykład Testowa"
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}
