@@ -1,0 +1,9 @@
+{
+  "description": "Funeral invoice: mixed 8 %/23 %, subject, VAT summary, one page",
+  "data": {},
+  "locale": "pl",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}

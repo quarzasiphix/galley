@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Invoice presentation v1: every value is final and formatted by the issuing system. The template prints, it never computes.",
+  "type": "object",
+  "required": [
+    "document",
+    "parties",
+    "lines",
+    "totals",
+    "payment",
+    "brand",
+    "showVat"
+  ],
+  "properties": {
+    "document": {
+      "type": "object",
+      "required": [
+        "title",
+        "number",
+        "issueDate"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "issueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "saleDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "place": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "correction": {
+          "type": "object",
+          "properties": {
+            "ofNumber": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "ofKsefNumber": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "ofIssueDate": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "parties": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "$comment": "Exactly one row: the seller and buyer side by side.",
+      "items": {
+        "type": "object",
+        "required": [
+          "seller",
+          "buyer"
+        ],
+        "properties": {
+          "seller": {
+            "type": "object",
+            "required": [
+              "name",
+              "details"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "details": {
+                "type": "string",
+                "maxLength": 1000,
+                "x-galley": {
+                  "kind": "multiline"
+                }
+              }
+            }
+          },
+          "buyer": {
+            "type": "object",
+            "required": [
+              "name",
+              "details"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "details": {
+                "type": "string",
+                "maxLength": 1000,
+                "x-galley": {
+                  "kind": "multiline"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "lines": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "no",
+          "name",
+          "qty",
+          "unitPrice",
+          "gross"
+        ],
+        "properties": {
+          "no": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "qty": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "unitPrice": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "net": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "rate": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "vat": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "gross": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          }
+        }
+      }
+    },
+    "linesBefore": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "no",
+          "name",
+          "qty",
+          "unitPrice",
+          "gross"
+        ],
+        "properties": {
+          "no": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "qty": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "unitPrice": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "net": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "rate": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "vat": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "gross": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          }
+        }
+      }
+    },
+    "linesAfter": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "no",
+          "name",
+          "qty",
+          "unitPrice",
+          "gross"
+        ],
+        "properties": {
+          "no": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "qty": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "unitPrice": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "net": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "rate": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "vat": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "gross": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          }
+        }
+      }
+    },
+    "showVat": {
+      "type": "boolean"
+    },
+    "vatSummary": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "rate",
+          "net",
+          "vat",
+          "gross"
+        ],
+        "properties": {
+          "rate": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "net": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "vat": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          },
+          "gross": {
+            "type": "string",
+            "maxLength": 40,
+            "x-galley": {
+              "kind": "money"
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "gross",
+        "due",
+        "dueLabel"
+      ],
+      "properties": {
+        "net": {
+          "type": "string",
+          "maxLength": 40,
+          "x-galley": {
+            "kind": "money"
+          }
+        },
+        "vat": {
+          "type": "string",
+          "maxLength": 40,
+          "x-galley": {
+            "kind": "money"
+          }
+        },
+        "gross": {
+          "type": "string",
+          "maxLength": 40,
+          "x-galley": {
+            "kind": "money"
+          }
+        },
+        "grossLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "paid": {
+          "type": "string",
+          "maxLength": 40,
+          "x-galley": {
+            "kind": "money"
+          }
+        },
+        "due": {
+          "type": "string",
+          "maxLength": 40,
+          "x-galley": {
+            "kind": "money"
+          }
+        },
+        "dueLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "inWords": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bankAccount": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bankName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "transferTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000,
+      "x-galley": {
+        "kind": "multiline"
+      }
+    },
+    "ksef": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "qrAsset": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "qrLabel": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "tradingName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "logoAsset": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "footerText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "platformFooter": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

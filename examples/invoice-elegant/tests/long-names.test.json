@@ -1,0 +1,21 @@
+{
+  "description": "Long party names and addresses grow the parties block",
+  "data": {
+    "parties": [
+      {
+        "seller": {
+          "name": "Dom Pogrzebowy Przykład Spółka z ograniczoną odpowiedzialnością Oddział w Łodzi przy Cmentarzu Komunalnym Doły",
+          "details": "ul. Przykładowa 1 lok. 2\n90-001 Łódź\nNIP 000-000-00-00\nbiuro@przyklad.example"
+        },
+        "buyer": {
+          "name": "Przedsiębiorstwo Handlowo-Usługowe Zażółć Gęślą Jaźń Spółka Komandytowa w likwidacji",
+          "details": "ul. Bardzo Długiej Nazwy Ulicy Testowej 123/45\n90-999 Łódź\nNIP 111-111-11-11"
+        }
+      }
+    ]
+  },
+  "locale": "pl",
+  "expect": {
+    "maxErrors": 0
+  }
+}

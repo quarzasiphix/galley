@@ -628,8 +628,9 @@ function layoutTable(ctx: Ctx, t: FlowTable, area: Rect, scope: Scope, fc: FlowC
   const wrapCell = (parts: { text: string; st: ResolvedStyle }[], i: number, target: string): CellLine[] => {
     const out: CellLine[] = [];
     for (const p of parts) {
-      if (p.text === '') continue;
-      const w = ctx.shaper.wrap(p.text, p.st.spec, Math.max(1, widths[i] - 2 * pad));
+      const text = transformText(p.text, p.st.transform, ctx.locale);
+      if (text === '') continue;
+      const w = ctx.shaper.wrap(text, p.st.spec, Math.max(1, widths[i] - 2 * pad));
       reportMissing(ctx, w.missing, target, p.st.spec.families);
       for (const line of w.lines) out.push({ line, st: p.st, text: line.text });
     }

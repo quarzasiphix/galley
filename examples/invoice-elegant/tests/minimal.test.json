@@ -1,0 +1,26 @@
+{
+  "description": "No optional contact data, logo, tagline, place, sale date or bank account",
+  "data": {
+    "document": {
+      "saleDate": null,
+      "place": null
+    },
+    "brand": {
+      "tagline": null,
+      "website": null,
+      "phone": null,
+      "address": null
+    },
+    "payment": {
+      "method": "Gotówka",
+      "bankAccount": null,
+      "bankName": null,
+      "transferTitle": null
+    }
+  },
+  "locale": "pl",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}

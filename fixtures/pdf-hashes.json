@@ -1,17 +1,12 @@
 {
-  "$comment": "Golden SHA-256 of exported PDFs, keyed by the zlib build (Flate output differs between zlib builds; layout and content do not). Regenerate the entry for the current environment with: node scripts/update-fixtures.ts",
-  "engine": "galley-ref 0.1.0",
+  "$comment": "Golden SHA-256 of exported PDFs. Platform-independent (pure-JS deflate). Regenerate with: node scripts/update-fixtures.ts",
+  "engine": "galley-ref 0.2.0",
   "fontkit": "2.0.4",
-  "byZlib": {
-    "1.3.2": {
-      "funeral-announcement:print": "b3abf56542679cc4e721786a403d3ccb92586320f99145aaad9413e289aba6bc",
-      "invoice:pdf": "ebb147602a250e61f75a65e9b66bde8e1115bca249a7bdd53df7a913205061bc",
-      "invoice:pdf-pl": "3d19b785bffdbf66785b2ceef67635f81d9305fa2d1d390c51320afefd8e58bd"
-    },
-    "1.3.2.1-motley-285e94b": {
-      "funeral-announcement:print": "83c56c7cd8ab89426a17064a428e9a5cf3ee90633fb3a86ae0c9006a90254e75",
-      "invoice:pdf": "50875708de5287561b222bb21fbb73041a5cc655b658eea042c34a1b3d79007c",
-      "invoice:pdf-pl": "a73f024c050b343f2374465ef0d0b26d27b31e5675d2f2597654d619fd8ec791"
-    }
+  "pako": "2.1.0",
+  "hashes": {
+    "funeral-announcement:print": "845f68655a3060b19a01bd0565016135323cc9791c6b801ed10c0a06e163673c",
+    "invoice:pdf": "301986ac71e65041de70c1b0a4f041a62645890d9995d6f649ac3334acf17a24",
+    "invoice:pdf-pl": "46abbec1841b9d7080d561adc81cd19e7e98df72405f683192741ff6f70f8246",
+    "invoice-elegant:pdf": "3fa83a79642c3c79a71a0e2187ef4f9f9d9443043caf68c83c103b097aa6dd4f"
   }
 }

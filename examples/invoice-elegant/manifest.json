@@ -1,0 +1,69 @@
+{
+  "format": "galley",
+  "formatVersion": "0.1",
+  "id": "org.galley.templates.invoice.elegant",
+  "version": "1.0.0",
+  "kind": "template",
+  "title": "{{ document.title }} {{ document.number }}",
+  "description": "Elegant: classic serif invoice with a restrained gold accent. Letterhead with logo, parties, subject, itemised table with descriptions (rows split across pages), VAT summary, framed totals, payment and KSeF block. All amounts arrive pre-computed and pre-formatted; the template prints them and never calculates. Fictional data.",
+  "profile": "invoice",
+  "lang": "pl",
+  "locales": [
+    "pl",
+    "en"
+  ],
+  "authors": [
+    {
+      "name": "Galley contributors"
+    }
+  ],
+  "license": "CC0-1.0",
+  "engine": {
+    "name": "galley-ref",
+    "version": "0.2.0"
+  },
+  "assets": {
+    "font-serif": {
+      "path": "fonts/NotoSerif-Regular.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88"
+    },
+    "font-serif-bold": {
+      "path": "fonts/NotoSerif-Bold.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce"
+    },
+    "font-serif-italic": {
+      "path": "fonts/NotoSerif-Italic.ttf",
+      "type": "font/ttf",
+      "license": {
+        "spdx": "OFL-1.1",
+        "file": "fonts/OFL.txt",
+        "attribution": "The Noto Project Authors"
+      },
+      "sha256": "749e80e313ef711f9373c6cce17c72297ef05490b3dcda7967d1d5d90bf1183f"
+    }
+  },
+  "exports": {
+    "pdf": {
+      "format": "pdf",
+      "intent": "screen",
+      "locale": "pl"
+    },
+    "pdf-en": {
+      "format": "pdf",
+      "intent": "screen",
+      "locale": "en"
+    }
+  }
+}

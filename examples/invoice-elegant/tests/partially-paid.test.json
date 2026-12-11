@@ -1,0 +1,18 @@
+{
+  "description": "Partial payment: Zapłacono and Pozostało do zapłaty",
+  "data": {
+    "totals": {
+      "paid": "2 000,00 zł",
+      "due": "5 590,00 zł",
+      "dueLabel": "Pozostało do zapłaty"
+    },
+    "payment": {
+      "status": "Częściowo opłacono 5 grudnia 2026"
+    }
+  },
+  "locale": "pl",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}

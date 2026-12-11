@@ -1,0 +1,3011 @@
+{
+  "description": "300 lines paginate with a repeated header and page folios",
+  "data": {
+    "lines": [
+      {
+        "no": "1",
+        "name": "Pozycja 1",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "2",
+        "name": "Pozycja 2",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "3",
+        "name": "Pozycja 3",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "4",
+        "name": "Pozycja 4",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "5",
+        "name": "Pozycja 5",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "6",
+        "name": "Pozycja 6",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "7",
+        "name": "Pozycja 7",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "8",
+        "name": "Pozycja 8",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "9",
+        "name": "Pozycja 9",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "10",
+        "name": "Pozycja 10",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "11",
+        "name": "Pozycja 11",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "12",
+        "name": "Pozycja 12",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "13",
+        "name": "Pozycja 13",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "14",
+        "name": "Pozycja 14",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "15",
+        "name": "Pozycja 15",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "16",
+        "name": "Pozycja 16",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "17",
+        "name": "Pozycja 17",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "18",
+        "name": "Pozycja 18",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "19",
+        "name": "Pozycja 19",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "20",
+        "name": "Pozycja 20",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "21",
+        "name": "Pozycja 21",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "22",
+        "name": "Pozycja 22",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "23",
+        "name": "Pozycja 23",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "24",
+        "name": "Pozycja 24",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "25",
+        "name": "Pozycja 25",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "26",
+        "name": "Pozycja 26",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "27",
+        "name": "Pozycja 27",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "28",
+        "name": "Pozycja 28",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "29",
+        "name": "Pozycja 29",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "30",
+        "name": "Pozycja 30",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "31",
+        "name": "Pozycja 31",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "32",
+        "name": "Pozycja 32",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "33",
+        "name": "Pozycja 33",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "34",
+        "name": "Pozycja 34",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "35",
+        "name": "Pozycja 35",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "36",
+        "name": "Pozycja 36",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "37",
+        "name": "Pozycja 37",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "38",
+        "name": "Pozycja 38",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "39",
+        "name": "Pozycja 39",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "40",
+        "name": "Pozycja 40",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "41",
+        "name": "Pozycja 41",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "42",
+        "name": "Pozycja 42",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "43",
+        "name": "Pozycja 43",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "44",
+        "name": "Pozycja 44",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "45",
+        "name": "Pozycja 45",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "46",
+        "name": "Pozycja 46",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "47",
+        "name": "Pozycja 47",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "48",
+        "name": "Pozycja 48",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "49",
+        "name": "Pozycja 49",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "50",
+        "name": "Pozycja 50",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "51",
+        "name": "Pozycja 51",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "52",
+        "name": "Pozycja 52",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "53",
+        "name": "Pozycja 53",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "54",
+        "name": "Pozycja 54",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "55",
+        "name": "Pozycja 55",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "56",
+        "name": "Pozycja 56",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "57",
+        "name": "Pozycja 57",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "58",
+        "name": "Pozycja 58",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "59",
+        "name": "Pozycja 59",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "60",
+        "name": "Pozycja 60",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "61",
+        "name": "Pozycja 61",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "62",
+        "name": "Pozycja 62",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "63",
+        "name": "Pozycja 63",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "64",
+        "name": "Pozycja 64",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "65",
+        "name": "Pozycja 65",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "66",
+        "name": "Pozycja 66",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "67",
+        "name": "Pozycja 67",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "68",
+        "name": "Pozycja 68",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "69",
+        "name": "Pozycja 69",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "70",
+        "name": "Pozycja 70",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "71",
+        "name": "Pozycja 71",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "72",
+        "name": "Pozycja 72",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "73",
+        "name": "Pozycja 73",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "74",
+        "name": "Pozycja 74",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "75",
+        "name": "Pozycja 75",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "76",
+        "name": "Pozycja 76",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "77",
+        "name": "Pozycja 77",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "78",
+        "name": "Pozycja 78",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "79",
+        "name": "Pozycja 79",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "80",
+        "name": "Pozycja 80",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "81",
+        "name": "Pozycja 81",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "82",
+        "name": "Pozycja 82",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "83",
+        "name": "Pozycja 83",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "84",
+        "name": "Pozycja 84",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "85",
+        "name": "Pozycja 85",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "86",
+        "name": "Pozycja 86",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "87",
+        "name": "Pozycja 87",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "88",
+        "name": "Pozycja 88",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "89",
+        "name": "Pozycja 89",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "90",
+        "name": "Pozycja 90",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "91",
+        "name": "Pozycja 91",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "92",
+        "name": "Pozycja 92",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "93",
+        "name": "Pozycja 93",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "94",
+        "name": "Pozycja 94",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "95",
+        "name": "Pozycja 95",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "96",
+        "name": "Pozycja 96",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "97",
+        "name": "Pozycja 97",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "98",
+        "name": "Pozycja 98",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "99",
+        "name": "Pozycja 99",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "100",
+        "name": "Pozycja 100",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "101",
+        "name": "Pozycja 101",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "102",
+        "name": "Pozycja 102",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "103",
+        "name": "Pozycja 103",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "104",
+        "name": "Pozycja 104",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "105",
+        "name": "Pozycja 105",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "106",
+        "name": "Pozycja 106",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "107",
+        "name": "Pozycja 107",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "108",
+        "name": "Pozycja 108",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "109",
+        "name": "Pozycja 109",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "110",
+        "name": "Pozycja 110",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "111",
+        "name": "Pozycja 111",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "112",
+        "name": "Pozycja 112",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "113",
+        "name": "Pozycja 113",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "114",
+        "name": "Pozycja 114",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "115",
+        "name": "Pozycja 115",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "116",
+        "name": "Pozycja 116",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "117",
+        "name": "Pozycja 117",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "118",
+        "name": "Pozycja 118",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "119",
+        "name": "Pozycja 119",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "120",
+        "name": "Pozycja 120",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "121",
+        "name": "Pozycja 121",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "122",
+        "name": "Pozycja 122",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "123",
+        "name": "Pozycja 123",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "124",
+        "name": "Pozycja 124",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "125",
+        "name": "Pozycja 125",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "126",
+        "name": "Pozycja 126",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "127",
+        "name": "Pozycja 127",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "128",
+        "name": "Pozycja 128",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "129",
+        "name": "Pozycja 129",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "130",
+        "name": "Pozycja 130",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "131",
+        "name": "Pozycja 131",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "132",
+        "name": "Pozycja 132",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "133",
+        "name": "Pozycja 133",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "134",
+        "name": "Pozycja 134",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "135",
+        "name": "Pozycja 135",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "136",
+        "name": "Pozycja 136",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "137",
+        "name": "Pozycja 137",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "138",
+        "name": "Pozycja 138",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "139",
+        "name": "Pozycja 139",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "140",
+        "name": "Pozycja 140",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "141",
+        "name": "Pozycja 141",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "142",
+        "name": "Pozycja 142",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "143",
+        "name": "Pozycja 143",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "144",
+        "name": "Pozycja 144",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "145",
+        "name": "Pozycja 145",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "146",
+        "name": "Pozycja 146",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "147",
+        "name": "Pozycja 147",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "148",
+        "name": "Pozycja 148",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "149",
+        "name": "Pozycja 149",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "150",
+        "name": "Pozycja 150",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "151",
+        "name": "Pozycja 151",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "152",
+        "name": "Pozycja 152",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "153",
+        "name": "Pozycja 153",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "154",
+        "name": "Pozycja 154",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "155",
+        "name": "Pozycja 155",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "156",
+        "name": "Pozycja 156",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "157",
+        "name": "Pozycja 157",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "158",
+        "name": "Pozycja 158",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "159",
+        "name": "Pozycja 159",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "160",
+        "name": "Pozycja 160",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "161",
+        "name": "Pozycja 161",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "162",
+        "name": "Pozycja 162",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "163",
+        "name": "Pozycja 163",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "164",
+        "name": "Pozycja 164",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "165",
+        "name": "Pozycja 165",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "166",
+        "name": "Pozycja 166",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "167",
+        "name": "Pozycja 167",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "168",
+        "name": "Pozycja 168",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "169",
+        "name": "Pozycja 169",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "170",
+        "name": "Pozycja 170",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "171",
+        "name": "Pozycja 171",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "172",
+        "name": "Pozycja 172",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "173",
+        "name": "Pozycja 173",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "174",
+        "name": "Pozycja 174",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "175",
+        "name": "Pozycja 175",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "176",
+        "name": "Pozycja 176",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "177",
+        "name": "Pozycja 177",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "178",
+        "name": "Pozycja 178",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "179",
+        "name": "Pozycja 179",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "180",
+        "name": "Pozycja 180",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "181",
+        "name": "Pozycja 181",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "182",
+        "name": "Pozycja 182",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "183",
+        "name": "Pozycja 183",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "184",
+        "name": "Pozycja 184",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "185",
+        "name": "Pozycja 185",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "186",
+        "name": "Pozycja 186",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "187",
+        "name": "Pozycja 187",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "188",
+        "name": "Pozycja 188",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "189",
+        "name": "Pozycja 189",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "190",
+        "name": "Pozycja 190",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "191",
+        "name": "Pozycja 191",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "192",
+        "name": "Pozycja 192",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "193",
+        "name": "Pozycja 193",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "194",
+        "name": "Pozycja 194",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "195",
+        "name": "Pozycja 195",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "196",
+        "name": "Pozycja 196",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "197",
+        "name": "Pozycja 197",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "198",
+        "name": "Pozycja 198",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "199",
+        "name": "Pozycja 199",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "200",
+        "name": "Pozycja 200",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "201",
+        "name": "Pozycja 201",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "202",
+        "name": "Pozycja 202",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "203",
+        "name": "Pozycja 203",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "204",
+        "name": "Pozycja 204",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "205",
+        "name": "Pozycja 205",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "206",
+        "name": "Pozycja 206",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "207",
+        "name": "Pozycja 207",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "208",
+        "name": "Pozycja 208",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "209",
+        "name": "Pozycja 209",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "210",
+        "name": "Pozycja 210",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "211",
+        "name": "Pozycja 211",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "212",
+        "name": "Pozycja 212",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "213",
+        "name": "Pozycja 213",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "214",
+        "name": "Pozycja 214",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "215",
+        "name": "Pozycja 215",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "216",
+        "name": "Pozycja 216",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "217",
+        "name": "Pozycja 217",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "218",
+        "name": "Pozycja 218",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "219",
+        "name": "Pozycja 219",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "220",
+        "name": "Pozycja 220",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "221",
+        "name": "Pozycja 221",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "222",
+        "name": "Pozycja 222",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "223",
+        "name": "Pozycja 223",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "224",
+        "name": "Pozycja 224",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "225",
+        "name": "Pozycja 225",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "226",
+        "name": "Pozycja 226",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "227",
+        "name": "Pozycja 227",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "228",
+        "name": "Pozycja 228",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "229",
+        "name": "Pozycja 229",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "230",
+        "name": "Pozycja 230",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "231",
+        "name": "Pozycja 231",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "232",
+        "name": "Pozycja 232",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "233",
+        "name": "Pozycja 233",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "234",
+        "name": "Pozycja 234",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "235",
+        "name": "Pozycja 235",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "236",
+        "name": "Pozycja 236",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "237",
+        "name": "Pozycja 237",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "238",
+        "name": "Pozycja 238",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "239",
+        "name": "Pozycja 239",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "240",
+        "name": "Pozycja 240",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "241",
+        "name": "Pozycja 241",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "242",
+        "name": "Pozycja 242",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "243",
+        "name": "Pozycja 243",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "244",
+        "name": "Pozycja 244",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "245",
+        "name": "Pozycja 245",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "246",
+        "name": "Pozycja 246",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "247",
+        "name": "Pozycja 247",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "248",
+        "name": "Pozycja 248",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "249",
+        "name": "Pozycja 249",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "250",
+        "name": "Pozycja 250",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "251",
+        "name": "Pozycja 251",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "252",
+        "name": "Pozycja 252",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "253",
+        "name": "Pozycja 253",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "254",
+        "name": "Pozycja 254",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "255",
+        "name": "Pozycja 255",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "256",
+        "name": "Pozycja 256",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "257",
+        "name": "Pozycja 257",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "258",
+        "name": "Pozycja 258",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "259",
+        "name": "Pozycja 259",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "260",
+        "name": "Pozycja 260",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "261",
+        "name": "Pozycja 261",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "262",
+        "name": "Pozycja 262",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "263",
+        "name": "Pozycja 263",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "264",
+        "name": "Pozycja 264",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "265",
+        "name": "Pozycja 265",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "266",
+        "name": "Pozycja 266",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "267",
+        "name": "Pozycja 267",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "268",
+        "name": "Pozycja 268",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "269",
+        "name": "Pozycja 269",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "270",
+        "name": "Pozycja 270",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "271",
+        "name": "Pozycja 271",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "272",
+        "name": "Pozycja 272",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "273",
+        "name": "Pozycja 273",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "274",
+        "name": "Pozycja 274",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "275",
+        "name": "Pozycja 275",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "276",
+        "name": "Pozycja 276",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "277",
+        "name": "Pozycja 277",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "278",
+        "name": "Pozycja 278",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "279",
+        "name": "Pozycja 279",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "280",
+        "name": "Pozycja 280",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "281",
+        "name": "Pozycja 281",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "282",
+        "name": "Pozycja 282",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "283",
+        "name": "Pozycja 283",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "284",
+        "name": "Pozycja 284",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "285",
+        "name": "Pozycja 285",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "286",
+        "name": "Pozycja 286",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "287",
+        "name": "Pozycja 287",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "288",
+        "name": "Pozycja 288",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "289",
+        "name": "Pozycja 289",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "290",
+        "name": "Pozycja 290",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "291",
+        "name": "Pozycja 291",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "292",
+        "name": "Pozycja 292",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "293",
+        "name": "Pozycja 293",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "294",
+        "name": "Pozycja 294",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "295",
+        "name": "Pozycja 295",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "296",
+        "name": "Pozycja 296",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "297",
+        "name": "Pozycja 297",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "298",
+        "name": "Pozycja 298",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "299",
+        "name": "Pozycja 299",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      },
+      {
+        "no": "300",
+        "name": "Pozycja 300",
+        "qty": "1 szt.",
+        "unitPrice": "1,00 zł",
+        "net": "1,00 zł",
+        "rate": "8%",
+        "vat": "0,08 zł",
+        "gross": "1,08 zł"
+      }
+    ]
+  },
+  "locale": "pl",
+  "expect": {
+    "maxErrors": 0
+  }
+}

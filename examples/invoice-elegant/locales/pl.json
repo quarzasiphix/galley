@@ -1,0 +1,63 @@
+{
+  "doc": {
+    "number": "Nr",
+    "issued": "Data wystawienia",
+    "sale": "Data sprzedaży",
+    "due": "Termin płatności",
+    "place": "Miejsce wystawienia"
+  },
+  "party": {
+    "seller": "Sprzedawca",
+    "buyer": "Nabywca"
+  },
+  "subject": "Faktura dotyczy",
+  "correction": {
+    "title": "Korekta faktury",
+    "of": "Dotyczy faktury",
+    "ofKsef": "Nr KSeF faktury korygowanej",
+    "ofDate": "z dnia",
+    "reason": "Przyczyna korekty",
+    "before": "Przed korektą",
+    "after": "Po korekcie"
+  },
+  "table": {
+    "no": "Lp.",
+    "name": "Nazwa towaru lub usługi",
+    "qty": "Ilość",
+    "unitNet": "Cena netto",
+    "unitPrice": "Cena",
+    "net": "Netto",
+    "rate": "Stawka",
+    "vat": "VAT",
+    "gross": "Brutto",
+    "value": "Wartość",
+    "continued": "(cd.)"
+  },
+  "vatSummary": {
+    "title": "Zestawienie VAT",
+    "rate": "Stawka",
+    "net": "Netto",
+    "vat": "VAT",
+    "gross": "Brutto"
+  },
+  "totals": {
+    "net": "Razem netto",
+    "vat": "Razem VAT",
+    "gross": "Razem brutto",
+    "total": "Razem",
+    "paid": "Zapłacono",
+    "inWords": "Słownie"
+  },
+  "payment": {
+    "title": "Płatność",
+    "method": "Sposób płatności",
+    "due": "Termin płatności",
+    "account": "Numer rachunku",
+    "bank": "Bank",
+    "transferTitle": "Tytuł przelewu"
+  },
+  "notes": "Uwagi",
+  "ksef": "Numer KSeF",
+  "page": "Strona",
+  "of": "z"
+}

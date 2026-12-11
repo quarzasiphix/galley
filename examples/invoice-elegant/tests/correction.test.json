@@ -1,0 +1,62 @@
+{
+  "description": "Correction with before/after lines and a refund",
+  "data": {
+    "document": {
+      "title": "Faktura korygująca",
+      "number": "FK/2026/12/0003",
+      "correction": {
+        "ofNumber": "FV/2026/12/0042",
+        "ofIssueDate": "11 grudnia 2026",
+        "ofKsefNumber": "0000000000-20261211-000000000000-00",
+        "reason": "Zmiana wiązanki"
+      }
+    },
+    "lines": [],
+    "linesBefore": [
+      {
+        "no": "3",
+        "name": "Wiązanka pogrzebowa z białych róż",
+        "qty": "2 szt.",
+        "unitPrice": "150,00 zł",
+        "net": "300,00 zł",
+        "rate": "8%",
+        "vat": "24,00 zł",
+        "gross": "324,00 zł"
+      }
+    ],
+    "linesAfter": [
+      {
+        "no": "3",
+        "name": "Wiązanka pogrzebowa z białych róż",
+        "qty": "1 szt.",
+        "unitPrice": "150,00 zł",
+        "net": "150,00 zł",
+        "rate": "8%",
+        "vat": "12,00 zł",
+        "gross": "162,00 zł"
+      }
+    ],
+    "vatSummary": [
+      {
+        "rate": "8%",
+        "net": "-150,00 zł",
+        "vat": "-12,00 zł",
+        "gross": "-162,00 zł"
+      }
+    ],
+    "totals": {
+      "net": "-150,00 zł",
+      "vat": "-12,00 zł",
+      "gross": "-162,00 zł",
+      "grossLabel": "Razem korekta",
+      "due": "162,00 zł",
+      "dueLabel": "Do zwrotu",
+      "inWords": "sto sześćdziesiąt dwa złote 00/100"
+    }
+  },
+  "locale": "pl",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}
