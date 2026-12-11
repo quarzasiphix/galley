@@ -19,7 +19,7 @@ export { inspect, inspectText } from './agent/inspect.ts';
 export { sceneDigest } from './scene/digest.ts';
 export { Diagnostics, GalleyError, type Diagnostic } from './util/diagnostics.ts';
 
-export const ENGINE = { name: 'galley-ref', version: '0.2.0' };
+export const ENGINE = { name: 'galley-ref', version: '0.3.0' };
 
 export interface RenderOptions extends LayoutOptions {
   profile?: string;

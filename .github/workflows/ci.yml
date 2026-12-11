@@ -26,6 +26,7 @@ jobs:
       - run: node bin/galley.mjs test examples/funeral-announcement
       - run: node bin/galley.mjs test examples/invoice
       - run: node bin/galley.mjs test examples/invoice-elegant
+      - run: node bin/galley.mjs test examples/invoice-nekrolog
       - run: pnpm -s build && pnpm pack --pack-destination out
       - name: Export sample PDFs
         run: |
@@ -33,6 +34,7 @@ jobs:
           node bin/galley.mjs export examples/invoice --profile pdf --out out/invoice-en.pdf
           node bin/galley.mjs export examples/invoice --profile pdf-pl --out out/invoice-pl.pdf
           node bin/galley.mjs export examples/invoice-elegant --profile pdf --out out/invoice-elegant.pdf
+          node bin/galley.mjs export examples/invoice-nekrolog --profile pdf --out out/invoice-nekrolog.pdf
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:

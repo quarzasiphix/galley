@@ -274,6 +274,10 @@ export interface FlowTable extends FlowBase {
   detailStyle?: string | TextStyle;
   /** Allow a row to break between lines across pages (default false: rows move whole; taller-than-page rows still split). */
   splitRows?: boolean;
+  /** Border around the table, drawn once per page segment (header included). */
+  frame?: Stroke;
+  /** Vertical rules between adjacent columns, on every row including the header. */
+  columnRule?: Stroke;
 }
 
 export interface FlowBox extends FlowBase {

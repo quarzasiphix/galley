@@ -1,12 +1,13 @@
 {
   "$comment": "Golden SHA-256 of exported PDFs. Platform-independent (pure-JS deflate). Regenerate with: node scripts/update-fixtures.ts",
-  "engine": "galley-ref 0.2.0",
+  "engine": "galley-ref 0.3.0",
   "fontkit": "2.0.4",
   "pako": "2.1.0",
   "hashes": {
-    "funeral-announcement:print": "845f68655a3060b19a01bd0565016135323cc9791c6b801ed10c0a06e163673c",
-    "invoice:pdf": "301986ac71e65041de70c1b0a4f041a62645890d9995d6f649ac3334acf17a24",
-    "invoice:pdf-pl": "46abbec1841b9d7080d561adc81cd19e7e98df72405f683192741ff6f70f8246",
-    "invoice-elegant:pdf": "3fa83a79642c3c79a71a0e2187ef4f9f9d9443043caf68c83c103b097aa6dd4f"
+    "funeral-announcement:print": "95dc6077d4f702a003159d2b9df4b8a705c2e1fb1f3d00e4c6a6db9d3557d6d4",
+    "invoice:pdf": "84355a392675ccd472c8ad7fcb05eea34a4185201a4342a394c2a43b5ea5e6f7",
+    "invoice:pdf-pl": "5a9628998a2a50afb7e641a48d00bb84e5d8bb3fda3e133e55e189067ed97f6e",
+    "invoice-elegant:pdf": "c8f625325328e83c21efff766b0254e8236810cdf8fcd2505b64ba195ec6dd36",
+    "invoice-nekrolog:pdf": "36ef5684ef9b293541c2f0d668fe5081c36dfbbed0f527081fdea7d984c11f2b"
   }
 }

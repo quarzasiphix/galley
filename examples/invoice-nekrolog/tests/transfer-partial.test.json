@@ -1,0 +1,18 @@
+{
+  "description": "Transfer, partially paid",
+  "data": {
+    "payment": {
+      "status": "Częściowo opłacono"
+    },
+    "totals": {
+      "paid": "3 000,00 zł",
+      "due": "4 590,00 zł",
+      "dueLabel": "Pozostało do zapłaty"
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

@@ -1,0 +1,70 @@
+{
+  "doc": {
+    "number": "No.",
+    "issued": "Issue date",
+    "sale": "Sale date",
+    "due": "Payment due",
+    "place": "Place of issue",
+    "numberLabel": "Invoice number"
+  },
+  "party": {
+    "seller": "Seller",
+    "buyer": "Buyer"
+  },
+  "subject": "Invoice subject",
+  "correction": {
+    "title": "Correction of invoice",
+    "of": "Corrects invoice",
+    "ofKsef": "KSeF number of corrected invoice",
+    "ofDate": "dated",
+    "reason": "Reason",
+    "before": "Before correction",
+    "after": "After correction"
+  },
+  "table": {
+    "no": "No.",
+    "name": "Description",
+    "qty": "Qty",
+    "unitNet": "Unit net",
+    "unitPrice": "Unit price",
+    "net": "Net",
+    "rate": "Rate",
+    "vat": "VAT",
+    "gross": "Gross",
+    "value": "Amount",
+    "continued": "(cont.)"
+  },
+  "vatSummary": {
+    "title": "VAT summary",
+    "rate": "Rate",
+    "net": "Net",
+    "vat": "VAT",
+    "gross": "Gross"
+  },
+  "totals": {
+    "net": "Total net",
+    "vat": "Total VAT",
+    "gross": "Total gross",
+    "total": "Total",
+    "paid": "Paid",
+    "inWords": "In words"
+  },
+  "payment": {
+    "title": "Payment",
+    "method": "Method",
+    "due": "Due date",
+    "account": "Account number",
+    "bank": "Bank",
+    "transferTitle": "Payment reference",
+    "status": "Payment status"
+  },
+  "notes": "Notes",
+  "ksef": "KSeF number",
+  "page": "Page",
+  "of": "of",
+  "brand": {
+    "descriptor": "Funeral home",
+    "phone": "tel."
+  },
+  "ksefTitle": "National e-Invoice System (KSeF)"
+}

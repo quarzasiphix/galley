@@ -1,0 +1,22 @@
+{
+  "description": "Cash, fully paid: no bank account or transfer title",
+  "data": {
+    "payment": {
+      "method": "Gotówka",
+      "bankAccount": null,
+      "bankName": null,
+      "transferTitle": null,
+      "status": "Opłacono gotówką 11 grudnia 2026"
+    },
+    "totals": {
+      "paid": "7 590,00 zł",
+      "due": "0,00 zł",
+      "dueLabel": "Pozostało do zapłaty"
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

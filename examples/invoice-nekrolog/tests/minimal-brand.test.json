@@ -1,0 +1,27 @@
+{
+  "description": "No logo, tagline, contact, sale date, footer or bank account",
+  "data": {
+    "document": {
+      "saleDate": null,
+      "place": null
+    },
+    "brand": {
+      "tagline": null,
+      "website": null,
+      "phone": null,
+      "address": null,
+      "footerText": null,
+      "accent": null
+    },
+    "payment": {
+      "bankAccount": null,
+      "bankName": null,
+      "transferTitle": null
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

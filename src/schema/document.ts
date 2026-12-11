@@ -91,6 +91,14 @@ export function validateStructure(pkg: GalleyPackage): Diagnostics {
     if (node.type === 'instance' && !doc.components?.[(node as { component: string }).component]) d.error('component.missing', `${key}: unknown component "${(node as { component: string }).component}"`, { target: key });
     const style = (node as { style?: unknown }).style;
     if (typeof style === 'string' && !doc.styles?.[style]) d.error('style.missing', `${key}: unknown text style "${style}"`, { target: key });
+    if (node.type === 'table') {
+      for (const k of ['rule', 'frame', 'columnRule'] as const) {
+        const st = (node as unknown as Record<string, unknown>)[k];
+        if (st !== undefined && (typeof st !== 'object' || st === null || Array.isArray(st) || (st as { color?: unknown }).color === undefined)) {
+          d.error('table.stroke-invalid', `${key}: "${k}" must be a stroke object with a color`, { target: key });
+        }
+      }
+    }
     if (node.type === 'image') {
       const a = (node as { asset: string }).asset;
       if (!a.includes('{{') && !m.assets?.[a]) d.error('asset.missing', `${key}: asset "${a}" is not declared`, { target: key });

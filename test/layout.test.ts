@@ -69,3 +69,26 @@ test('subjective advice is labelled as advice', () => {
   const d = validate(r.pkg).diagnostics.find((x) => x.code === 'a11y.contrast')!;
   assert.equal(d.kind, 'advice');
 });
+
+test('table frame and column rules: one frame per page segment, rules between columns', () => {
+  const pkg = load(INVOICE);
+  const lines = (pkg.document.pages[0].flow!.content as any[]).find((b) => b.type === 'table');
+  lines.frame = { color: '#A47C32', width: '0.5pt' };
+  lines.columnRule = { color: '#A47C32', width: '0.3pt' };
+  const lr = layout(pkg);
+  assert.equal(lr.scene.pages.length, 2);
+  for (const p of lr.scene.pages) {
+    const frames = p.items.filter((i: any) => i.node.startsWith(`${lines.id}/frame`));
+    assert.equal(frames.length, 1, `one frame on ${p.id}`);
+  }
+  const headerRules = lr.scene.pages[0].items.filter((i: any) => i.node.startsWith(`${lines.id}/header/col-rule/`));
+  assert.equal(headerRules.length, lines.columns.length - 1);
+  assert.equal(lr.diagnostics.errors.length, 0);
+});
+
+test('table strokes must be stroke objects', () => {
+  const pkg = load(INVOICE);
+  const lines = (pkg.document.pages[0].flow!.content as any[]).find((b) => b.type === 'table');
+  lines.frame = '#A47C32';
+  assert.ok(codes(validate(pkg)).includes('table.stroke-invalid'));
+});

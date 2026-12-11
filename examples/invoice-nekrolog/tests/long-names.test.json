@@ -1,0 +1,21 @@
+{
+  "description": "Long party names and addresses grow the panels",
+  "data": {
+    "parties": [
+      {
+        "seller": {
+          "name": "Zakład Pogrzebowy i Kwiaciarnia „Przykład” Spółka z ograniczoną odpowiedzialnością spółka komandytowa",
+          "details": "ul. Bardzo Długiej Nazwy Ulicy Przykładowej 123/45 lok. 6\n90-001 Łódź-Śródmieście\nNIP 000-000-00-00\nREGON 000000000"
+        },
+        "buyer": {
+          "name": "Małgorzata Żółkiewska-Świętochowska",
+          "details": "ul. Księżycowa 12 m. 34\n93-000 Łódź-Górna\nPESEL nie dotyczy"
+        }
+      }
+    ]
+  },
+  "expect": {
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

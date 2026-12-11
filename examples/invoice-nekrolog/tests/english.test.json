@@ -1,0 +1,9 @@
+{
+  "description": "English locale",
+  "data": {},
+  "locale": "en",
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  }
+}

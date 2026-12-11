@@ -1,0 +1,38 @@
+{
+  "description": "One service line",
+  "data": {
+    "lines": [
+      {
+        "no": "1",
+        "name": "Usługa pogrzebowa kompleksowa",
+        "description": "Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy.",
+        "qty": "1 usł.",
+        "unitPrice": "4 000,00 zł",
+        "net": "4 000,00 zł",
+        "rate": "8%",
+        "vat": "320,00 zł",
+        "gross": "4 320,00 zł"
+      }
+    ],
+    "vatSummary": [
+      {
+        "rate": "8%",
+        "net": "4 000,00 zł",
+        "vat": "320,00 zł",
+        "gross": "4 320,00 zł"
+      }
+    ],
+    "totals": {
+      "net": "4 000,00 zł",
+      "vat": "320,00 zł",
+      "gross": "4 320,00 zł",
+      "due": "4 320,00 zł",
+      "inWords": "cztery tysiące trzysta dwadzieścia złotych 00/100"
+    }
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

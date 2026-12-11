@@ -1,0 +1,32 @@
+{
+  "description": "VAT-exempt seller: no VAT columns, summary or net/VAT totals",
+  "data": {
+    "document": {
+      "title": "Faktura"
+    },
+    "showVat": false,
+    "vatSummary": [],
+    "lines": [
+      {
+        "no": "1",
+        "name": "Usługa pogrzebowa",
+        "qty": "1 usł.",
+        "unitPrice": "4 000,00 zł",
+        "gross": "4 000,00 zł"
+      }
+    ],
+    "totals": {
+      "net": null,
+      "vat": null,
+      "gross": "4 000,00 zł",
+      "due": "4 000,00 zł",
+      "inWords": "cztery tysiące złotych 00/100"
+    },
+    "notes": "Podstawa zwolnienia z VAT: art. 113 ust. 1 ustawy o VAT"
+  },
+  "expect": {
+    "pages": 1,
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}

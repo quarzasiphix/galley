@@ -619,6 +619,14 @@ function layoutTable(ctx: Ctx, t: FlowTable, area: Rect, scope: Scope, fc: FlowC
   const detailSt = t.detailStyle ? resolveStyle(ctx, t.detailStyle, undefined, scope, t.id) : cellSt;
   const rule = strokeOf(ctx, t.rule, scope, t.id);
   const headFill = C(ctx, t.headerFill, scope, t.id);
+  const frame = strokeOf(ctx, t.frame, scope, t.id);
+  const colRule = strokeOf(ctx, t.columnRule, scope, t.id);
+  let segTop = fc.y;
+  let segN = 0;
+  const closeFrame = () => {
+    if (frame && fc.y > segTop + 0.01) fc.cur().push(pathItem(`${t.id}/frame${segN ? `~${segN + 1}` : ''}`, rectCmds(area.x, segTop, area.width, fc.y - segTop), undefined, frame, 1, true));
+    segN++;
+  };
   const stripe = C(ctx, t.stripeFill, scope, t.id);
 
   // A cell is a list of lines, each with its own style (value lines, then detail lines).
@@ -661,15 +669,23 @@ function layoutTable(ctx: Ctx, t: FlowTable, area: Rect, scope: Scope, fc: FlowC
       x += widths[i];
     });
     if (rule) fc.cur().push(pathItem(`${idPrefix}/rule`, [{ op: 'M', x: area.x, y: y + h }, { op: 'L', x: area.x + area.width, y: y + h }], undefined, rule, 1, true));
+    if (colRule) {
+      let cx = area.x;
+      for (let i = 0; i < cells.length - 1; i++) {
+        cx += widths[i];
+        fc.cur().push(pathItem(`${idPrefix}/col-rule/${i + 1}`, [{ op: 'M', x: cx, y }, { op: 'L', x: cx, y: y + h }], undefined, colRule, 1, true));
+      }
+    }
     fc.y = y + h;
   };
   const headCells = columns.map((c, i) => wrapCell([{ text: interpolateSafe(ctx, c.header, scope, `${t.id}.${c.id}.header`), st: headSt }], i, `${t.id}/header/${c.id}`));
   const headH = rowHeight(headCells, headSt);
   const drawHeader = () => drawRow(headCells, headH, `${t.id}/header`, (i) => columns[i].align ?? headSt.align, headFill);
   const bodyAlign = (i: number) => columns[i].align ?? cellSt.align;
-  const breakPage = () => { fc.newPage(); if (t.repeatHeader !== false) drawHeader(); };
+  const breakPage = () => { closeFrame(); fc.newPage(); segTop = fc.y; if (t.repeatHeader !== false) drawHeader(); };
 
   if (fc.y + headH * 2 > bottom && !fc.atTop()) fc.newPage();
+  segTop = fc.y;
   drawHeader();
   const as = t.as ?? 'row';
   const minSplit = 2 * lh(cellSt) + 2 * pad; // never leave a sliver of a row
@@ -706,5 +722,6 @@ function layoutTable(ctx: Ctx, t: FlowTable, area: Rect, scope: Scope, fc: FlowC
       breakPage();
     }
   });
+  closeFrame();
   return fc.y;
 }

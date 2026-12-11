@@ -10,4 +10,5 @@ export const FIXTURE_CASES: Record<string, () => Uint8Array> = {
   'invoice:pdf': () => exportPdf(load('examples/invoice'), { profile: 'pdf' }).bytes,
   'invoice:pdf-pl': () => exportPdf(load('examples/invoice'), { profile: 'pdf-pl' }).bytes,
   'invoice-elegant:pdf': () => exportPdf(load('examples/invoice-elegant'), { profile: 'pdf' }).bytes,
+  'invoice-nekrolog:pdf': () => exportPdf(load('examples/invoice-nekrolog'), { profile: 'pdf' }).bytes,
 };

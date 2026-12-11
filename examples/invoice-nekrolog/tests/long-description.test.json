@@ -1,0 +1,54 @@
+{
+  "description": "Very long service description splits across pages",
+  "data": {
+    "lines": [
+      {
+        "no": "1",
+        "name": "Usługa pogrzebowa kompleksowa",
+        "description": "Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. Przygotowanie ciała, ubranie zmarłego, przechowywanie w chłodni do dnia pogrzebu, przewóz zwłok na terenie miasta, organizacja ceremonii, obsługa ceremonii przez mistrza ceremonii i czterech żałobników, formalności w urzędzie stanu cywilnego oraz rezerwacja kaplicy. ",
+        "qty": "1 usł.",
+        "unitPrice": "4 000,00 zł",
+        "net": "4 000,00 zł",
+        "rate": "8%",
+        "vat": "320,00 zł",
+        "gross": "4 320,00 zł"
+      },
+      {
+        "no": "2",
+        "name": "Trumna sosnowa lakierowana „Klasyczna”",
+        "description": "Wybarwienie orzech, okucia mosiężne, tapicerka satynowa.",
+        "qty": "1 szt.",
+        "unitPrice": "2 500,00 zł",
+        "net": "2 500,00 zł",
+        "rate": "8%",
+        "vat": "200,00 zł",
+        "gross": "2 700,00 zł"
+      },
+      {
+        "no": "3",
+        "name": "Wiązanka pogrzebowa z białych róż",
+        "qty": "2 szt.",
+        "unitPrice": "150,00 zł",
+        "net": "300,00 zł",
+        "rate": "8%",
+        "vat": "24,00 zł",
+        "gross": "324,00 zł"
+      },
+      {
+        "no": "4",
+        "name": "Nekrolog w prasie lokalnej",
+        "description": "Ogłoszenie 1/8 strony, jedno wydanie.",
+        "qty": "1 szt.",
+        "unitPrice": "200,00 zł",
+        "net": "200,00 zł",
+        "rate": "23%",
+        "vat": "46,00 zł",
+        "gross": "246,00 zł"
+      }
+    ]
+  },
+  "expect": {
+    "maxErrors": 0
+  },
+  "locale": "pl"
+}
