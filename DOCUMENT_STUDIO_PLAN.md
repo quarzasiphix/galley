@@ -1,6 +1,6 @@
 # Document Studio plan (Galley Phase 0 + KsięgaI Phase 1)
 Created: 2026-11-27
-Last modified: 2026-11-27
+Last modified: 2026-12-11
 
 Goal: a business-aware Document Studio. Businesses create their own templates, define typed
 variables, get generated input forms, bind fields to business records, and produce validated
@@ -11,7 +11,8 @@ documents without custom development. Galley stays independent of KsięgaI. Ksi�
 | Item | State |
 |---|---|
 | Galley 0.1 (engine, CLI, MCP, examples, CI) | ✅ released `v0.1.0` (private pre-release) |
-| KsięgaI `document-output` pipeline (one renderer per document kind, one delivery helper) | ✅ committed locally on ksiegai branch `feat/document-output` (`e85a15e`), **not pushed** |
+| KsięgaI `document-output` pipeline (one renderer per document kind, one delivery helper) | ✅ on ksiegai `main` (checked 2026-12-11); `invoiceRenderer` still has no callers |
+| Invoice templates pilot (`invoice.elegant`, per-company renderer) | 📝 planned 2026-12-11: [INVOICE_TEMPLATES_PLAN.md](INVOICE_TEMPLATES_PLAN.md) + ksiegai `docs/plans/galley-invoice-templates/`. Needs Phase 0 steps 1–2 first |
 | Galley Phase 0 (contracts capabilities) | ⏳ not started (only investigated) |
 | KsięgaI Phase 1 (service agreement slice) | ⏳ not started |
 
@@ -141,6 +142,6 @@ The editor's four sections map onto package files:
   `InvoicePdfPreviewSurface`, `SharedInvoicePanel`, `pages/public/ShareDocuments`) to `invoiceRenderer`.
 - **Bug to verify:** invoice PDFs are an html2canvas JPEG on one A4 page (`shared/lib/pdf-utils.ts`
   `generateInvoicePdfBlobFromTemplate`). Long invoices are probably cut off, and the text is not selectable.
-- Push `feat/document-output` and open a PR when approved (UI flows not clicked through on the phone:
+- ~~Push `feat/document-output` and open a PR when approved~~ (merged to ksiegai `main`; status 2026-12-11) (UI flows not clicked through on the phone:
   capital declaration download, loan agreement download, decision PDF upload, legal response,
   klepsydra PNG/PDF export).
