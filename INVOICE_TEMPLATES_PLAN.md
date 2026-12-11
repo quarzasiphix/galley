@@ -2,7 +2,7 @@
 Created: 2026-12-11
 Last modified: 2026-12-11
 
-Status: **planned, nothing built.** The consumer side (renderer selection, presentation model, storage, rollout) is in
+Status (2026-12-11): **G1–G7 and G9 built on branch `docs/invoice-templates` (0.2.0), unpushed; G8 browser smoke not done; `pnpm test` not run.** G4 rich spans were replaced by table column `detail` lines. Earlier status: planned. The consumer side (renderer selection, presentation model, storage, rollout) is in
 KsięgaI `docs/plans/galley-invoice-templates/`. This file lists only what Galley itself must provide. Galley stays
 independent: no KsięgaI types, no accounting rules, no company data in this repo.
 
