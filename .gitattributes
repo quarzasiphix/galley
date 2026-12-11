@@ -1,8 +1,8 @@
-# Packaged documents are ZIP containers; diff them semantically.
-# Enable locally with: git config diff.galley.textconv "node bin/galley.mjs inspect --text"
-*.galley binary diff=galley
+* text=auto eol=lf
+*.galley binary
 *.ttf binary
 *.otf binary
 *.png binary
 *.jpg binary
 *.pdf binary
+*.tgz binary
