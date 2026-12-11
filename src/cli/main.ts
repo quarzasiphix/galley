@@ -7,7 +7,7 @@ import { basename, dirname, join } from 'node:path';
 import {
   ENGINE, applyTransaction, diffPackages, exportPdf, exportSvg, formatChanges, inspect, inspectText, isZipPath,
   layout, loadPackage, packToZip, savePackage, sceneDigest, validate, type Diagnostic, type GalleyPackage, type Op,
-} from '../index.ts';
+} from '../node.ts';
 import { GalleyError } from '../util/diagnostics.ts';
 import { sha256 } from '../util/hash.ts';
 import { formatJson, mergePatch, parseJsonSafe } from '../util/json.ts';

@@ -1,5 +1,6 @@
 /** PNG decoder (non-interlaced, bit depth 8/16, all colour types) and a tiny encoder. */
-import { deflateSync, inflateSync } from 'node:zlib';
+import { concat, latin1, view } from '../util/bytes.ts';
+import { deflate, inflate } from '../util/deflate.ts';
 import { crc32 } from '../util/crc32.ts';
 
 export interface DecodedImage {
@@ -55,7 +56,7 @@ export function decodePng(b: Uint8Array): DecodedImage {
   const spp = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[ctype as 0 | 2 | 3 | 4 | 6];
   if (!spp) throw new Error(`PNG colour type ${ctype} unsupported`);
   if (ctype === 3 ? ![1, 2, 4, 8].includes(depth) : ![8, 16].includes(depth)) throw new Error(`PNG bit depth ${depth} unsupported for colour type ${ctype}`);
-  const raw = inflateSync(Buffer.concat(idat), { maxOutputLength: (width * spp * 2 + 1) * height + 1024 });
+  const raw = inflate(concat(idat), (width * spp * 2 + 1) * height + 1024);
   const bpp = Math.max(1, (spp * depth) / 8);
   const stride = Math.ceil((width * spp * depth) / 8);
   const out = new Uint8Array(stride * height);
@@ -109,19 +110,19 @@ export function decodePng(b: Uint8Array): DecodedImage {
 /** Encode 8-bit RGB / RGBA. Used by fixture generators and future raster export. */
 export function encodePng(width: number, height: number, rgba: Uint8Array, channels: 3 | 4 = 4): Uint8Array {
   const stride = width * channels;
-  const raw = Buffer.alloc((stride + 1) * height);
+  const raw = new Uint8Array((stride + 1) * height);
   for (let y = 0; y < height; y++) {
     raw[y * (stride + 1)] = 0;
     raw.set(rgba.subarray(y * stride, (y + 1) * stride), y * (stride + 1) + 1);
   }
   const chunk = (type: string, data: Uint8Array) => {
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
-    const td = Buffer.concat([Buffer.from(type, 'latin1'), data]);
-    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
-    return Buffer.concat([len, td, crc]);
+    const len = new Uint8Array(4); view(len).setUint32(0, data.length);
+    const td = concat([latin1(type), data]);
+    const crc = new Uint8Array(4); view(crc).setUint32(0, crc32(td));
+    return concat([len, td, crc]);
   };
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4);
+  const ihdr = new Uint8Array(13);
+  view(ihdr).setUint32(0, width); view(ihdr).setUint32(4, height);
   ihdr[8] = 8; ihdr[9] = channels === 4 ? 6 : 2;
-  return new Uint8Array(Buffer.concat([Buffer.from(SIG), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', new Uint8Array())]));
+  return concat([new Uint8Array(SIG), chunk('IHDR', ihdr), chunk('IDAT', deflate(raw)), chunk('IEND', new Uint8Array())]);
 }

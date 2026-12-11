@@ -18,6 +18,7 @@ const LAYER: Record<string, number> = {
   ops: 5, diff: 5,
   agent: 6,
   index: 7,
+  node: 7.5,
   mcp: 8,
   cli: 9,
 };
@@ -48,7 +49,18 @@ test('module dependencies point downwards only', () => {
   assert.deepEqual(violations, []);
 });
 
-test('only fontkit is a runtime dependency', () => {
+test('runtime dependencies are fontkit and pako only (ADR-10)', () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-  assert.deepEqual(Object.keys(pkg.dependencies), ['fontkit']);
+  assert.deepEqual(Object.keys(pkg.dependencies), ['fontkit', 'pako']);
+});
+
+test('the portable core uses no Node built-ins or Buffer', () => {
+  const nodeOnly = new Set(['node', 'cli', 'mcp']);
+  const violations: string[] = [];
+  for (const f of files(join(ROOT, 'src'))) {
+    if (nodeOnly.has(moduleOf(f))) continue;
+    const src = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    if (/from 'node:|require\(|\bBuffer\b|\bprocess\./.test(src)) violations.push(relative(ROOT, f));
+  }
+  assert.deepEqual(violations, []);
 });

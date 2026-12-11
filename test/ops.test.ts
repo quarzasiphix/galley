@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyInverse, applyTransaction, diffPackages, inspect, layout, revisionOf, savePackage, loadPackage } from '../src/index.ts';
+import { applyInverse, applyTransaction, diffPackages, inspect, layout, revisionOf, savePackage, loadPackage } from '../src/node.ts';
 import { FUNERAL, INVOICE, load, tempCopy } from './helpers.ts';
 
 test('set_field updates data, re-validates, and the inverse undoes it', () => {

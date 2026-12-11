@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { exportPdf, exportSvg, sceneDigest, layout } from '../src/index.ts';
+import { FIXTURE_CASES } from '../scripts/fixture-cases.ts';
 import { FUNERAL, INVOICE, ROOT, load } from './helpers.ts';
 import { sha256 } from '../src/util/hash.ts';
 
@@ -30,21 +31,14 @@ test('PDF export is deterministic and structurally sound', () => {
 });
 
 const fx = JSON.parse(readFileSync(join(ROOT, 'fixtures/pdf-hashes.json'), 'utf8'));
-const fontkitVersion = JSON.parse(readFileSync(join(ROOT, 'node_modules/fontkit/package.json'), 'utf8')).version;
-const expected = fx.fontkit === fontkitVersion ? fx.byZlib[process.versions.zlib] : undefined;
-// CI sets GALLEY_REQUIRE_FIXTURE=1 so a missing entry fails instead of silently skipping.
-const skipHashes = !expected && !process.env.GALLEY_REQUIRE_FIXTURE && `no fixture for zlib ${process.versions.zlib} / fontkit ${fontkitVersion}`;
+const version = (dep: string) => JSON.parse(readFileSync(join(ROOT, `node_modules/${dep}/package.json`), 'utf8')).version;
 
-// Byte-identical output is promised only under the pinned environment (RENDERING_STRATEGY.md).
-test('PDF matches the golden fixture hashes (reproducible build)', { skip: skipHashes }, () => {
-  assert.ok(expected, `no golden hashes for zlib ${process.versions.zlib} / fontkit ${fontkitVersion}; run node scripts/update-fixtures.ts`);
-  const got = {
-    'funeral-announcement:print': exportPdf(load(FUNERAL), { profile: 'print' }).bytes,
-    'invoice:pdf': exportPdf(load(INVOICE), { profile: 'pdf' }).bytes,
-    'invoice:pdf-pl': exportPdf(load(INVOICE), { profile: 'pdf-pl' }).bytes,
-  };
-  for (const [k, bytes] of Object.entries(got)) {
-    assert.equal(sha256(bytes), expected[k], `${k}: output changed under zlib ${process.versions.zlib}. If intended, run: node scripts/update-fixtures.ts`);
+// Byte-identical output on every platform for the pinned fontkit + pako (RENDERING_STRATEGY.md).
+test('PDF matches the golden fixture hashes (reproducible build)', () => {
+  assert.equal(fx.fontkit, version('fontkit'), 'fontkit changed; run node scripts/update-fixtures.ts');
+  assert.equal(fx.pako, version('pako'), 'pako changed; run node scripts/update-fixtures.ts');
+  for (const [k, render] of Object.entries(FIXTURE_CASES)) {
+    assert.equal(sha256(render()), fx.hashes[k], `${k}: output changed. If intended, run: node scripts/update-fixtures.ts`);
   }
 });
 

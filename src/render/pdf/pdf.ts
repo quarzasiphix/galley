@@ -11,6 +11,7 @@
  * colours, overprint control, CFF/OpenType-CFF font embedding.
  */
 import { sha256 } from '../../util/hash.ts';
+import { latin1, utf16beHex } from '../../util/bytes.ts';
 import { decodePng, isPng } from '../../image/png.ts';
 import { isJpeg, jpegInfo } from '../../image/jpeg.ts';
 import type { Color } from '../../bind/color.ts';
@@ -133,7 +134,7 @@ export function renderPdf(pkg: GalleyPackage, scene: Scene, opts: PdfOptions = {
     };
     emit(page.items);
     if (marks) ops.push(cropMarks(page.width, page.height, bleed));
-    const content = w.stream('', Buffer.from(ops.join('\n'), 'latin1'));
+    const content = w.stream('', latin1(ops.join('\n')));
 
     const res: string[] = [];
     if (fonts.size) res.push(`/Font <<${[...fonts.values()].map((f) => `/${f.name} ${R(f.ref!)}`).join(' ')}>>`);
@@ -257,12 +258,12 @@ function embedFont(w: PdfWriter, fu: FontUse): Ref {
     `<</Type /Font /Subtype /CIDFontType2 /BaseFont ${base} /CIDSystemInfo <</Registry (Adobe) /Ordering (Identity) /Supplement 0>>` +
     ` /FontDescriptor ${R(descriptor)} /DW 1000 /W [${byNew.length ? `${byNew[0].cid} [${widths.join(' ')}]` : ''}] /CIDToGIDMap /Identity>>`,
   );
-  const toUnicode = w.stream('', Buffer.from(cmap(byNew.map(({ gid, cid }) => [cid, fu.gids.get(gid) ?? []])), 'latin1'));
+  const toUnicode = w.stream('', latin1(cmap(byNew.map(({ gid, cid }) => [cid, fu.gids.get(gid) ?? []]))));
   return w.add(`<</Type /Font /Subtype /Type0 /BaseFont ${base} /Encoding /Identity-H /DescendantFonts [${R(cid)}] /ToUnicode ${R(toUnicode)}>>`);
 }
 
 function cmap(entries: [number, number[]][]): string {
-  const hex = (cps: number[]) => Buffer.from(String.fromCodePoint(...cps), 'utf16le').swap16().toString('hex').toUpperCase();
+  const hex = (cps: number[]) => utf16beHex(cps);
   const lines = entries.filter(([, cps]) => cps.length).map(([c, cps]) => `<${c.toString(16).padStart(4, '0').toUpperCase()}> <${hex(cps)}>`);
   const chunks: string[] = [];
   for (let i = 0; i < lines.length; i += 100) chunks.push(`${Math.min(100, lines.length - i)} beginbfchar\n${lines.slice(i, i + 100).join('\n')}\nendbfchar`);

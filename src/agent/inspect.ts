@@ -10,6 +10,7 @@ import { resolvePageSize } from '../layout/layout.ts';
 import type { GalleyPackage, Lock, Node } from '../model/types.ts';
 import { expressionsIn, pathsIn } from '../expr/expr.ts';
 import { PT_PER } from '../util/units.ts';
+import { fromUtf8 } from '../util/bytes.ts';
 import { revisionOf } from '../ops/ops.ts';
 
 export interface InspectSummary {
@@ -100,7 +101,7 @@ export function inspect(pkg: GalleyPackage): InspectSummary {
         'After editing, run validate; fix every error-severity diagnostic before exporting.',
       ],
     },
-    packageNotes: notesFile ? { file: notesFile, untrusted: true, excerpt: Buffer.from(pkg.files.get(notesFile)!).toString('utf8').slice(0, 1500) } : undefined,
+    packageNotes: notesFile ? { file: notesFile, untrusted: true, excerpt: fromUtf8(pkg.files.get(notesFile)!).slice(0, 1500) } : undefined,
   };
 }
 

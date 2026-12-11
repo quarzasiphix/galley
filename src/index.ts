@@ -9,7 +9,7 @@ import { renderPageSvg, type SvgOptions } from './render/svg.ts';
 import { GalleyError } from './util/diagnostics.ts';
 
 export * from './model/types.ts';
-export { loadPackage, loadPackageFromBytes, savePackage, packToZip, encodeFiles, decodeFiles, isZipPath } from './pkg/io.ts';
+export { loadPackageFromBytes, packToZip, encodeFiles, decodeFiles, isZipPath, type LoadResult } from './pkg/io.ts';
 export { layout, type LayoutOptions, type LayoutResult } from './layout/layout.ts';
 export { validate, type ValidationReport } from './validate/validate.ts';
 export { applyTransaction, applyInverse, revisionOf, compileOp, type Op, type TransactionInput, type TransactionResult } from './ops/ops.ts';
@@ -19,7 +19,7 @@ export { inspect, inspectText } from './agent/inspect.ts';
 export { sceneDigest } from './scene/digest.ts';
 export { Diagnostics, GalleyError, type Diagnostic } from './util/diagnostics.ts';
 
-export const ENGINE = { name: 'galley-ref', version: '0.1.0' };
+export const ENGINE = { name: 'galley-ref', version: '0.2.0' };
 
 export interface RenderOptions extends LayoutOptions {
   profile?: string;

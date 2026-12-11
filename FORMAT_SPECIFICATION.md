@@ -120,6 +120,9 @@ Coordinates are relative to the parent (page, group, instance or flow box), y do
 | `group` | children, optional box + `clip` |
 | `instance` | component, x, y, params |
 
+A `text` node's `height` may be `"auto"`: the frame is as tall as the wrapped text (no overflow
+check). Use it inside auto-height flow boxes.
+
 Text style: `fontFamily` (string or fallback list), `fontWeight`, `fontStyle`, `fontSize`,
 `lineHeight` (multiplier), `letterSpacing`, `color`, `align`, `valign`, `textTransform`.
 
@@ -127,12 +130,20 @@ Text style: `fontFamily` (string or fallback list), `fontWeight`, `fontStyle`, `
 
 `flow.area` is the content box on every generated page. Blocks: `text` (full-width
 paragraph, splits across pages, with widow/orphan control), `table`, `box` (fixed-height
-group, kept together), `spacer`, `page-break`. All accept `spaceBefore`, `spaceAfter`, `visible`.
+group, kept together; `height: "auto"` = lowest bottom edge of its visible children, auto-height
+text measured), `spacer`, `page-break`. All accept `spaceBefore`, `spaceAfter`, `visible` and
+`keepWithNext` (start a new page unless this block and the lead of the next one fit together: a whole
+text block or box, two text lines, or a table header plus one row).
 
 `table`: `rows` (whole-value expression yielding an array), `as` (row variable, default
 `row`), `columns[]` `{id, header, width (length or "Nfr"), align, value}`, `headerStyle`,
-`cellStyle`, `headerFill`, `stripeFill`, `rule`, `cellPadding`, `repeatHeader` (default true).
-Rows are never split across pages. Inside rows, `$index` (0-based) and `$number` (1-based) are available.
+`cellStyle`, `headerFill`, `stripeFill`, `rule`, `cellPadding`, `repeatHeader` (default true),
+`detailStyle`, `splitRows` (default false). A column may have `detail` (a second paragraph under
+`value`, in `detailStyle`, omitted when empty) and `visible` (evaluated once per table; hidden columns
+are dropped and `fr` widths re-flow). A row that does not fit moves to the next page; with
+`splitRows`, or when the row is taller than a page, it breaks between lines instead (`table.row-split`
+info) and continues under the repeated header. Inside rows, `$index` (0-based) and `$number`
+(1-based) are available.
 
 ### 4.5 Components
 

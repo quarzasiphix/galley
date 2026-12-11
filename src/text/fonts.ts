@@ -8,7 +8,7 @@ import { sha256 } from '../util/hash.ts';
 import type { DocumentModel, GalleyPackage } from '../model/types.ts';
 
 // fontkit ships CJS+ESM; normalise the namespace shape.
-const fontkit: { create(buf: Buffer): any } = (fontkitNs as any).create ? (fontkitNs as any) : (fontkitNs as any).default;
+const fontkit: { create(buf: Uint8Array): any } = (fontkitNs as any).create ? (fontkitNs as any) : (fontkitNs as any).default;
 
 export interface Face {
   key: string; // asset id
@@ -41,7 +41,7 @@ export class FontRegistry {
         if (!asset || !bytes) { onError(family, `font asset "${f.asset}" not found`); continue; }
         if (bytes.length > MAX_FONT_BYTES) { onError(family, `font asset "${f.asset}" too large`); continue; }
         try {
-          const font = fontkit.create(Buffer.from(bytes));
+          const font = fontkit.create(new Uint8Array(bytes));
           if (!font || typeof font.layout !== 'function') throw new GalleyError('font.unsupported', 'font collections are not supported');
           reg.add({
             key: f.asset, family, weight: f.weight ?? 400, style: f.style ?? 'normal', font, bytes, sha256: sha256(bytes),

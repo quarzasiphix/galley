@@ -5,8 +5,7 @@
  *   uncompressed `mimetype` file, as in OpenDocument and EPUB.
  * Both decode to the same in-memory GalleyPackage.
  */
-import { lstatSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { fromUtf8, utf8 } from '../util/bytes.ts';
 import { Diagnostics, GalleyError } from '../util/diagnostics.ts';
 import { sha256 } from '../util/hash.ts';
 import { formatJson, parseJsonSafe } from '../util/json.ts';
@@ -25,54 +24,24 @@ export function isZipPath(path: string): boolean {
   return /\.(galley|zip)$/i.test(path);
 }
 
-export function loadPackage(path: string, limits: ZipLimits = DEFAULT_ZIP_LIMITS): LoadResult {
-  const st = statSync(path);
-  const files = st.isDirectory() ? readDirectory(path, limits) : readZipFiles(readFileSync(path), limits);
-  return decodeFiles(files);
-}
-
 export function loadPackageFromBytes(bytes: Uint8Array, limits: ZipLimits = DEFAULT_ZIP_LIMITS): LoadResult {
   return decodeFiles(readZipFiles(bytes, limits));
 }
 
-function readZipFiles(bytes: Uint8Array, limits: ZipLimits): Map<string, Uint8Array> {
+export function readZipFiles(bytes: Uint8Array, limits: ZipLimits): Map<string, Uint8Array> {
   const entries = readZip(bytes, limits);
   const files = new Map<string, Uint8Array>();
   for (const e of entries) files.set(e.name, e.data);
   const mt = files.get('mimetype');
-  if (mt && Buffer.from(mt).toString('utf8').trim() !== PACKAGE_MIMETYPE) {
-    throw new GalleyError('package.mimetype', `Unexpected mimetype "${Buffer.from(mt).toString('utf8')}"`);
+  if (mt && fromUtf8(mt).trim() !== PACKAGE_MIMETYPE) {
+    throw new GalleyError('package.mimetype', `Unexpected mimetype "${fromUtf8(mt)}"`);
   }
-  return files;
-}
-
-function readDirectory(root: string, limits: ZipLimits): Map<string, Uint8Array> {
-  const files = new Map<string, Uint8Array>();
-  let total = 0;
-  const walk = (dir: string): void => {
-    for (const name of readdirSync(dir).sort()) {
-      const full = join(dir, name);
-      const rel = relative(root, full).split(sep).join('/');
-      if (rel === '.git' || rel.startsWith('.git/')) continue;
-      const st = lstatSync(full);
-      if (st.isSymbolicLink()) throw new GalleyError('package.symlink', `Symlink ${rel} rejected`);
-      if (st.isDirectory()) { walk(full); continue; }
-      if (!st.isFile()) continue;
-      assertSafeName(rel);
-      if (st.size > limits.maxEntryBytes) throw new GalleyError('zip.limit', `${rel} too large`);
-      total += st.size;
-      if (total > limits.maxTotalBytes) throw new GalleyError('zip.limit', 'Package exceeds the total size limit');
-      if (files.size >= limits.maxEntries) throw new GalleyError('zip.limit', 'Too many files');
-      files.set(rel, new Uint8Array(readFileSync(full)));
-    }
-  };
-  walk(root);
   return files;
 }
 
 function text(files: Map<string, Uint8Array>, name: string): string | undefined {
   const b = files.get(name);
-  return b ? Buffer.from(b).toString('utf8') : undefined;
+  return b ? fromUtf8(b) : undefined;
 }
 
 function json<T>(files: Map<string, Uint8Array>, name: string): T | undefined {
@@ -150,17 +119,7 @@ export function packToZip(pkg: GalleyPackage): Uint8Array {
   const files = encodeFiles(pkg);
   const names = [...files.keys()].filter((n) => !n.startsWith('previews/')).sort();
   return writeZip([
-    { name: 'mimetype', data: new TextEncoder().encode(PACKAGE_MIMETYPE), store: true },
+    { name: 'mimetype', data: utf8(PACKAGE_MIMETYPE), store: true },
     ...names.map((name) => ({ name, data: files.get(name)! })),
   ]);
-}
-
-export function savePackage(pkg: GalleyPackage, path: string): void {
-  if (isZipPath(path)) { writeFileSync(path, packToZip(pkg)); return; }
-  for (const [name, data] of encodeFiles(pkg)) {
-    assertSafeName(name);
-    const full = join(path, ...name.split('/'));
-    mkdirSync(dirname(full), { recursive: true });
-    writeFileSync(full, data);
-  }
 }

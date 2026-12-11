@@ -407,17 +407,19 @@ function linesToItem(ctx: Ctx, id: string, lines: Line[], st: ResolvedStyle, fra
 }
 
 function layoutFixedText(ctx: Ctx, n: TextNode, ox: number, oy: number, scope: Scope, id: string): SceneItem | undefined {
-  const frame = boxOf(ctx, n, ox, oy, scope, id);
+  const auto = n.height === 'auto';
+  const frame = boxOf(ctx, auto ? { ...n, height: 0 } : n, ox, oy, scope, id);
   let st = resolveStyle(ctx, n.style, n.styleOverride, scope, id);
   const text = transformText(interpolateSafe(ctx, n.content ?? '', scope, id), st.transform, ctx.locale);
   if (text === '') return undefined;
   const fits = (s: ResolvedStyle) => {
     const w = ctx.shaper.wrap(text, s.spec, frame.width);
     const h = w.lines.length * s.spec.size * s.lineHeight;
-    const ok = h <= frame.height + 0.01 && (!n.maxLines || w.lines.length <= n.maxLines) && !w.overlong;
+    const ok = (auto || h <= frame.height + 0.01) && (!n.maxLines || w.lines.length <= n.maxLines) && !w.overlong;
     return { w, h, ok };
   };
   let res = fits(st);
+  if (auto) frame.height = res.h;
   const originalSize = st.spec.size;
   if (!res.ok && n.fit?.mode === 'shrink') {
     const min = L(ctx, n.fit.minFontSize, scope, id, originalSize * 0.5);
@@ -459,6 +461,57 @@ function checkContrast(ctx: Ctx, id: string, color: Color, size: number, weight:
   }
 }
 
+// ---------- measuring (auto heights) ----------
+
+/** Height of a text node: its declared height, or the wrapped text height for "auto". */
+function textHeight(ctx: Ctx, n: TextNode, scope: Scope, id: string): number {
+  if (n.height !== 'auto') return L(ctx, n.height, scope, id);
+  const st = resolveStyle(ctx, n.style, n.styleOverride, scope, id);
+  const text = transformText(interpolateSafe(ctx, n.content ?? '', scope, id), st.transform, ctx.locale);
+  if (text === '') return 0;
+  return ctx.shaper.wrap(text, st.spec, L(ctx, n.width, scope, id)).lines.length * st.spec.size * st.lineHeight;
+}
+
+/** Lowest bottom edge (relative to the parent origin) of the visible nodes. */
+function nodesBottom(ctx: Ctx, nodes: Node[], scope: Scope, prefix: string): number {
+  let bottom = 0;
+  for (const n of nodes) {
+    const id = prefix + n.id;
+    if (!isVisible(ctx, n.visible, scope, id)) continue;
+    let b = 0;
+    if (n.type === 'line') b = Math.max(L(ctx, n.y1, scope, id), L(ctx, n.y2, scope, id));
+    else if (n.type === 'text') b = textHeight(ctx, n, scope, id) > 0 ? L(ctx, n.y, scope, id) + textHeight(ctx, n, scope, id) : 0;
+    else if (n.type === 'group') b = L(ctx, n.y, scope, id) + (n.height !== undefined ? L(ctx, n.height, scope, id) : nodesBottom(ctx, n.children ?? [], scope, prefix));
+    else if (n.type === 'instance') b = L(ctx, n.y, scope, id) + L(ctx, ctx.pkg.document.components?.[n.component]?.height, scope, id);
+    else b = L(ctx, (n as { y?: Length }).y, scope, id) + L(ctx, (n as { height?: Length }).height, scope, id);
+    bottom = Math.max(bottom, b);
+  }
+  return bottom;
+}
+
+function boxHeight(ctx: Ctx, block: FlowBlock & { type: 'box' }, scope: Scope): number {
+  return block.height === 'auto' ? nodesBottom(ctx, block.children ?? [], scope, '') : L(ctx, block.height, scope, block.id);
+}
+
+/** Minimum height a block needs at the top of where it is placed (for keepWithNext). */
+function blockLead(ctx: Ctx, block: FlowBlock, scope: Scope, width: number): number {
+  switch (block.type) {
+    case 'box': return boxHeight(ctx, block, scope);
+    case 'spacer': return L(ctx, block.height, scope, block.id);
+    case 'text': {
+      const st = resolveStyle(ctx, block.style, block.styleOverride, scope, block.id);
+      const text = transformText(interpolateSafe(ctx, block.content ?? '', scope, block.id), st.transform, ctx.locale);
+      return Math.min(2, ctx.shaper.wrap(text, st.spec, width).lines.length) * st.spec.size * st.lineHeight;
+    }
+    case 'table': {
+      const st = resolveStyle(ctx, block.cellStyle, undefined, scope, block.id);
+      const pad = L(ctx, block.cellPadding, scope, block.id, 4);
+      return 2 * (st.spec.size * st.lineHeight + 2 * pad);
+    }
+    default: return 0;
+  }
+}
+
 // ---------- flow ----------
 
 function paginate(ctx: Ctx, page: Page, scope: Scope): SceneItem[][] {
@@ -495,10 +548,22 @@ function paginate(ctx: Ctx, page: Page, scope: Scope): SceneItem[][] {
     if (lines.length === 0) void text;
   };
 
-  for (const block of flow.content ?? []) {
-    if (!isVisible(ctx, block.visible, scope, block.id)) continue;
+  const blocks = (flow.content ?? []).filter((b) => isVisible(ctx, b.visible, scope, b.id));
+  for (let bi = 0; bi < blocks.length; bi++) {
+    const block = blocks[bi];
     const before = L(ctx, block.spaceBefore, scope, block.id);
     if (!atTop()) y += before;
+    const next = blocks[bi + 1];
+    if (block.keepWithNext && next && !atTop()) {
+      // A text block must fit whole (capped at a page); other blocks need their lead height.
+      const ownFull = block.type === 'text' ? (() => {
+        const st = resolveStyle(ctx, block.style, block.styleOverride, scope, block.id);
+        const text = transformText(interpolateSafe(ctx, block.content ?? '', scope, block.id), st.transform, ctx.locale);
+        return Math.min(area.height, ctx.shaper.wrap(text, st.spec, area.width).lines.length * st.spec.size * st.lineHeight);
+      })() : blockLead(ctx, block, scope, area.width);
+      const need = ownFull + L(ctx, block.spaceAfter, scope, block.id) + L(ctx, next.spaceBefore, scope, next.id) + blockLead(ctx, next, scope, area.width);
+      if (y + need > bottom + 0.01 && need <= area.height) newPage();
+    }
     switch (block.type) {
       case 'text': {
         const st = resolveStyle(ctx, block.style, block.styleOverride, scope, block.id);
@@ -510,7 +575,7 @@ function paginate(ctx: Ctx, page: Page, scope: Scope): SceneItem[][] {
       }
       case 'table': y = layoutTable(ctx, block, area, scope, { get y() { return y; }, set y(v) { y = v; }, cur, newPage, atTop, pages }); break;
       case 'box': {
-        const h = L(ctx, block.height, scope, block.id);
+        const h = boxHeight(ctx, block, scope);
         if (y + h > bottom + 0.01 && !atTop()) newPage();
         if (h > area.height) ctx.diags.error('flow.box-too-tall', `${block.id}: box is taller than the flow area`, { target: block.id, page: page.id });
         cur().push(...layoutNodes(ctx, block.children ?? [], area.x, y, scope, ''));
@@ -541,61 +606,104 @@ function layoutTable(ctx: Ctx, t: FlowTable, area: Rect, scope: Scope, fc: FlowC
     ctx.diags.error('binding.not-array', `${t.id}: rows expression "${t.rows}" did not produce an array`, { target: t.id, page: ctx.page });
     return fc.y;
   }
+  const columns = t.columns.filter((c) => isVisible(ctx, c.visible, scope, `${t.id}.${c.id}`));
   // Column widths: fixed lengths first, then "fr" shares of the remainder.
-  const fixed = t.columns.map((c) => (typeof c.width === 'string' && c.width.endsWith('fr') ? null : L(ctx, c.width, scope, `${t.id}.${c.id}`)));
-  const frs = t.columns.map((c) => (typeof c.width === 'string' && c.width.endsWith('fr') ? Number(c.width.slice(0, -2)) || 1 : 0));
+  const fixed = columns.map((c) => (typeof c.width === 'string' && c.width.endsWith('fr') ? null : L(ctx, c.width, scope, `${t.id}.${c.id}`)));
+  const frs = columns.map((c) => (typeof c.width === 'string' && c.width.endsWith('fr') ? Number(c.width.slice(0, -2)) || 1 : 0));
   const rest = area.width - fixed.reduce((s: number, v) => s + (v ?? 0), 0);
   const frTotal = frs.reduce((a, b) => a + b, 0) || 1;
   const widths = fixed.map((v, i) => v ?? Math.max(0, (rest * frs[i]) / frTotal));
   if (rest < -0.01) ctx.diags.error('table.too-wide', `${t.id}: fixed column widths exceed the flow width`, { target: t.id, page: ctx.page });
   const headSt = resolveStyle(ctx, t.headerStyle ?? t.cellStyle, undefined, scope, t.id);
   const cellSt = resolveStyle(ctx, t.cellStyle, undefined, scope, t.id);
+  const detailSt = t.detailStyle ? resolveStyle(ctx, t.detailStyle, undefined, scope, t.id) : cellSt;
   const rule = strokeOf(ctx, t.rule, scope, t.id);
   const headFill = C(ctx, t.headerFill, scope, t.id);
   const stripe = C(ctx, t.stripeFill, scope, t.id);
 
-  const measureRow = (cells: string[], st: ResolvedStyle, idPrefix: string) => {
-    const wrapped = cells.map((txt, i) => {
-      const w = ctx.shaper.wrap(txt, st.spec, Math.max(1, widths[i] - 2 * pad));
-      reportMissing(ctx, w.missing, `${idPrefix}/${t.columns[i].id}`, st.spec.families);
-      return w.lines;
-    });
-    const h = Math.max(...wrapped.map((l) => l.length), 1) * st.spec.size * st.lineHeight + 2 * pad;
-    return { wrapped, h };
+  // A cell is a list of lines, each with its own style (value lines, then detail lines).
+  type CellLine = { line: Line; st: ResolvedStyle; text: string };
+  const lh = (st: ResolvedStyle) => st.spec.size * st.lineHeight;
+  const cellHeight = (lines: CellLine[]) => lines.reduce((h, l) => h + lh(l.st), 0);
+  const wrapCell = (parts: { text: string; st: ResolvedStyle }[], i: number, target: string): CellLine[] => {
+    const out: CellLine[] = [];
+    for (const p of parts) {
+      if (p.text === '') continue;
+      const w = ctx.shaper.wrap(p.text, p.st.spec, Math.max(1, widths[i] - 2 * pad));
+      reportMissing(ctx, w.missing, target, p.st.spec.families);
+      for (const line of w.lines) out.push({ line, st: p.st, text: line.text });
+    }
+    return out;
   };
-  const drawRow = (m: { wrapped: Line[][]; h: number }, st: ResolvedStyle, idPrefix: string, fill?: Color) => {
+  const rowHeight = (cells: CellLine[][], min = cellSt) => Math.max(...cells.map(cellHeight), lh(min)) + 2 * pad;
+  const drawRow = (cells: CellLine[][], h: number, idPrefix: string, align: (i: number) => ResolvedStyle['align'], fill?: Color) => {
     const y = fc.y;
-    if (fill) fc.cur().push(pathItem(`${idPrefix}/bg`, rectCmds(area.x, y, area.width, m.h), fill, undefined, 1, true));
+    if (fill) fc.cur().push(pathItem(`${idPrefix}/bg`, rectCmds(area.x, y, area.width, h), fill, undefined, 1, true));
     let x = area.x;
-    m.wrapped.forEach((lines, i) => {
-      const col = t.columns[i];
-      const colSt = { ...st, align: col.align ?? st.align };
-      const frame = { x: x + pad, y: y + pad, width: widths[i] - 2 * pad, height: m.h - 2 * pad };
-      if (lines.length) fc.cur().push(linesToItem(ctx, `${idPrefix}/${col.id}`, lines, colSt, frame, y + pad, 1, lines.map((l) => l.text).join('\n')));
+    cells.forEach((lines, i) => {
+      const col = columns[i];
+      let top = y + pad;
+      // Consecutive lines with the same style become one text item.
+      for (let k = 0; k < lines.length;) {
+        let e = k;
+        while (e < lines.length && lines[e].st === lines[k].st) e++;
+        const seg = lines.slice(k, e);
+        const st = { ...seg[0].st, align: align(i) };
+        const segH = cellHeight(seg);
+        const whole = k === 0 && e === lines.length;
+        const frame = { x: x + pad, y: top, width: widths[i] - 2 * pad, height: whole ? h - 2 * pad : segH };
+        const sid = k === 0 ? `${idPrefix}/${col.id}` : `${idPrefix}/${col.id}/detail`;
+        fc.cur().push(linesToItem(ctx, sid, seg.map((l) => l.line), st, frame, top, 1, seg.map((l) => l.text).join('\n')));
+        top += segH;
+        k = e;
+      }
       x += widths[i];
     });
-    if (rule) fc.cur().push(pathItem(`${idPrefix}/rule`, [{ op: 'M', x: area.x, y: y + m.h }, { op: 'L', x: area.x + area.width, y: y + m.h }], undefined, rule, 1, true));
-    fc.y = y + m.h;
+    if (rule) fc.cur().push(pathItem(`${idPrefix}/rule`, [{ op: 'M', x: area.x, y: y + h }, { op: 'L', x: area.x + area.width, y: y + h }], undefined, rule, 1, true));
+    fc.y = y + h;
   };
-  const header = measureRow(t.columns.map((c) => interpolateSafe(ctx, c.header, scope, `${t.id}.${c.id}.header`)), headSt, `${t.id}/header`);
-  const drawHeader = () => drawRow(header, headSt, `${t.id}/header`, headFill);
+  const headCells = columns.map((c, i) => wrapCell([{ text: interpolateSafe(ctx, c.header, scope, `${t.id}.${c.id}.header`), st: headSt }], i, `${t.id}/header/${c.id}`));
+  const headH = rowHeight(headCells, headSt);
+  const drawHeader = () => drawRow(headCells, headH, `${t.id}/header`, (i) => columns[i].align ?? headSt.align, headFill);
+  const bodyAlign = (i: number) => columns[i].align ?? cellSt.align;
+  const breakPage = () => { fc.newPage(); if (t.repeatHeader !== false) drawHeader(); };
 
-  if (fc.y + header.h * 2 > bottom && !fc.atTop()) fc.newPage();
+  if (fc.y + headH * 2 > bottom && !fc.atTop()) fc.newPage();
   drawHeader();
   const as = t.as ?? 'row';
+  const minSplit = 2 * lh(cellSt) + 2 * pad; // never leave a sliver of a row
   rows.forEach((row, i) => {
     const rscope = { ...scope, [as]: row, $index: i, $number: i + 1 };
-    const cells = t.columns.map((c) => {
-      const v = R(ctx, c.value, rscope, `${t.id}.${c.id}`);
-      return v === undefined || v === null ? '' : String(v);
-    });
-    const m = measureRow(cells, cellSt, `${t.id}/${i}`);
-    if (fc.y + m.h > bottom + 0.01) {
-      fc.newPage();
-      if (t.repeatHeader !== false) drawHeader();
-      if (fc.y + m.h > bottom + 0.01) ctx.diags.error('table.row-too-tall', `${t.id}: row ${i + 1} is taller than a page`, { target: `${t.id}/${i}`, page: ctx.page });
+    const str = (v: unknown) => (v === undefined || v === null ? '' : String(v));
+    let cells = columns.map((c, ci) => wrapCell([
+      { text: str(R(ctx, c.value, rscope, `${t.id}.${c.id}`)), st: cellSt },
+      { text: c.detail ? str(R(ctx, c.detail, rscope, `${t.id}.${c.id}.detail`)) : '', st: detailSt },
+    ], ci, `${t.id}/${i}/${c.id}`));
+    const fill = stripe && i % 2 === 1 ? stripe : undefined;
+    const pageBody = area.height - (t.repeatHeader !== false ? headH : 0);
+    let part = 0;
+    for (;;) {
+      const h = rowHeight(cells);
+      const space = bottom - fc.y;
+      if (h <= space + 0.01) { drawRow(cells, h, part ? `${t.id}/${i}~${part + 1}` : `${t.id}/${i}`, bodyAlign, fill); break; }
+      const mustSplit = h > pageBody + 0.01;
+      const freshPage = fc.y <= area.y + (t.repeatHeader !== false ? headH : 0) + 0.01;
+      if (!(t.splitRows || mustSplit) || (space < minSplit && !freshPage)) { breakPage(); continue; }
+      // Split between lines: each cell keeps the lines that fit in the remaining space.
+      const avail = space - 2 * pad;
+      const taken = cells.map((lines) => { let hh = 0, k = 0; while (k < lines.length && hh + lh(lines[k].st) <= avail + 0.01) { hh += lh(lines[k].st); k++; } return k; });
+      if (taken.every((k) => k === 0)) {
+        if (!freshPage) { breakPage(); continue; }
+        ctx.diags.error('table.row-too-tall', `${t.id}: row ${i + 1} cannot be placed on a page`, { target: `${t.id}/${i}`, page: ctx.page });
+        drawRow(cells, h, `${t.id}/${i}`, bodyAlign, fill);
+        break;
+      }
+      drawRow(cells.map((lines, ci) => lines.slice(0, taken[ci])), space, part ? `${t.id}/${i}~${part + 1}` : `${t.id}/${i}`, bodyAlign, fill);
+      cells = cells.map((lines, ci) => lines.slice(taken[ci]));
+      part++;
+      ctx.diags.info('table.row-split', `${t.id}: row ${i + 1} continues on the next page`, { target: `${t.id}/${i}`, page: ctx.page });
+      breakPage();
     }
-    drawRow(m, cellSt, `${t.id}/${i}`, stripe && i % 2 === 1 ? stripe : undefined);
   });
   return fc.y;
 }

@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadPackage } from '../src/index.ts';
+import { loadPackage } from '../src/node.ts';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const FUNERAL = join(ROOT, 'examples/funeral-announcement');

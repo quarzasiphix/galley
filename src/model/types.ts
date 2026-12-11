@@ -192,6 +192,7 @@ export interface TextNode extends NodeBase, Box {
   /** What a renderer does when text does not fit. Validation always reports it. */
   overflow?: 'clip' | 'visible';
 }
+// TextNode.height may be "auto": the frame grows to the wrapped text (used inside auto-height flow boxes).
 
 export interface ImageNode extends NodeBase, Box {
   type: 'image';
@@ -231,6 +232,8 @@ export interface FlowBase {
   lock?: Lock[] | true;
   spaceBefore?: Length;
   spaceAfter?: Length;
+  /** Move to a new page unless this block and the start of the next one fit together. */
+  keepWithNext?: boolean;
 }
 
 export interface FlowText extends FlowBase {
@@ -248,6 +251,10 @@ export interface TableColumn {
   align?: 'left' | 'center' | 'right';
   /** Template evaluated per row with `row` (or `as`), `$index` and `$number` in scope, e.g. "{{ row.qty }}". */
   value: string;
+  /** Optional second paragraph under `value` in the table's `detailStyle` (e.g. an item description). Empty → omitted. */
+  detail?: string;
+  /** Column is dropped (and widths re-flow) when this evaluates falsy. Evaluated once per table, not per row. */
+  visible?: Expr | boolean;
 }
 
 export interface FlowTable extends FlowBase {
@@ -263,10 +270,15 @@ export interface FlowTable extends FlowBase {
   rule?: Stroke;
   cellPadding?: Length;
   repeatHeader?: boolean;
+  /** Style of column `detail` text; defaults to `cellStyle`. */
+  detailStyle?: string | TextStyle;
+  /** Allow a row to break between lines across pages (default false: rows move whole; taller-than-page rows still split). */
+  splitRows?: boolean;
 }
 
 export interface FlowBox extends FlowBase {
   type: 'box';
+  /** Length, or "auto": the lowest bottom edge of the visible children (auto-height text measured). */
   height: Length;
   children: Node[];
 }

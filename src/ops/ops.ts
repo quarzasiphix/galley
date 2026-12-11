@@ -17,6 +17,7 @@ import { canonicalJson, sha256 } from '../util/hash.ts';
 import { deepClone, isPlainObject } from '../util/json.ts';
 import { validate, type ValidationReport } from '../validate/validate.ts';
 import { applyPatch, getAt, pointer, type PatchOp } from './patch.ts';
+import { fromBase64 } from '../util/bytes.ts';
 
 export type Op =
   | { op: 'set_field'; path: string; value: unknown }
@@ -179,7 +180,7 @@ export function compileOp(state: State, op: Op, force = false): { patch: PatchOp
       return { patch: [{ op: 'replace', path: `${ptr}/$value`, value: op.value }] };
     }
     case 'replace_asset': case 'add_asset': {
-      const bytes = new Uint8Array(Buffer.from(op.dataBase64, 'base64'));
+      const bytes = fromBase64(op.dataBase64);
       const existing = state.manifest.assets[op.asset];
       if (op.op === 'replace_asset' && !existing) throw new GalleyError('op.unknown-asset', `Asset "${op.asset}" does not exist`);
       if (op.op === 'add_asset' && existing) throw new GalleyError('op.exists', `Asset "${op.asset}" already exists`);

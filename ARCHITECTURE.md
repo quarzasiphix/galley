@@ -73,6 +73,15 @@ the `Shaper` class is the seam.
 (`defect`/`advice`), `target` (node id/field), optional `hint`. *Why:* agents can act on
 them and CI can gate on them. Changing a code is a breaking change.
 
+**ADR-10: Portable core; pako is the second runtime dependency.** The core (`galley`) uses no
+Node built-ins or `Buffer`: bytes are `Uint8Array`, SHA-256 is a small synchronous TS
+implementation, and (in)flate is pinned pure-JS `pako` on every platform. Filesystem I/O, the CLI
+and the MCP server live behind `galley/node` (`src/node.ts`). *Why:* consumers render in browsers,
+Android WebViews and Workers; and one deflate implementation makes PDF bytes identical on every
+platform, so golden hashes no longer depend on the zlib build. *Cost:* pako is slower than native
+zlib (acceptable for documents) and is one more dependency, already present via fontkit's tree.
+Enforced by `test/architecture.test.ts`.
+
 ## Data flow of one render
 
 ```

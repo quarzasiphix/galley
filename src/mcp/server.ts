@@ -13,7 +13,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import {
   ENGINE, applyTransaction, diffPackages, exportPdf, exportSvg, inspect, layout, loadPackage, savePackage, validate, type Op,
-} from '../index.ts';
+} from '../node.ts';
 import type { SceneItem } from '../scene/types.ts';
 import { findNode } from '../schema/document.ts';
 import { GalleyError } from '../util/diagnostics.ts';

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadPackage, validate } from '../src/index.ts';
+import { loadPackage, validate } from '../src/node.ts';
 import { parseJsonSafe } from '../src/util/json.ts';
 import { FUNERAL, tempCopy } from './helpers.ts';
 

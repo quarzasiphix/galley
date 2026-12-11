@@ -7,6 +7,7 @@ import { cssColor, type Color } from '../bind/color.ts';
 import type { GalleyPackage } from '../model/types.ts';
 import type { PathCmd, Scene, SceneItem, ScenePage } from '../scene/types.ts';
 import { num } from '../util/units.ts';
+import { base64 } from '../util/bytes.ts';
 
 export interface SvgOptions {
   /** Show the bleed area around the trim box. */
@@ -72,7 +73,7 @@ export function renderPageSvg(pkg: GalleyPackage, scene: Scene, page: ScenePage,
       case 'image': {
         const asset = pkg.manifest.assets[it.asset];
         const bytes = pkg.files.get(asset.path);
-        const href = opts.embedImages === false || !bytes ? asset.path : `data:${asset.type};base64,${Buffer.from(bytes).toString('base64')}`;
+        const href = opts.embedImages === false || !bytes ? asset.path : `data:${asset.type};base64,${base64(bytes)}`;
         const id = `clip${++clipN}`;
         const shape = it.clipShape === 'ellipse'
           ? `<ellipse cx="${num(it.clip.x + it.clip.width / 2)}" cy="${num(it.clip.y + it.clip.height / 2)}" rx="${num(it.clip.width / 2)}" ry="${num(it.clip.height / 2)}"/>`
